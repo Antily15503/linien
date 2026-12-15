@@ -43,6 +43,13 @@ class Registers:
     ) -> None:
         self.control = control
         self.parameters = parameters
+        self._armed_sequence = 0
+        # on upload, reset all armed signals
+        # TODO:
+        # list that maintains the most recently written sequence to each index.
+        # each entry corresponds to the type of instruction, from which parameter length can e inferred.
+        # this should allow the calculation of start and end indexes, allowing for wiping.
+        self._sequence_length = [[], [], [], []]
 
         if host is None:
             # AcquisitionService is imported only on the Red Pitaya since pyrp3 is not
@@ -70,6 +77,11 @@ class Registers:
         self.parameters.dual_channel.add_callback(
             self.acquisition.exposed_set_dual_channel, call_immediately=True
         )
+        self.set("logic_sequence_arm", 0b0000)
+        # and send reset signal
+        self.set("logic_sequence_reset_seq", 0)
+        self.set("logic_sequence_reset_seq", 1)
+        self.set("logic_sequence_reset_seq", 0)
 
     # method used to write to the AWG; expects a 1024 long sequence of values, 14 bits in size.
     def write_awg(self, arr_vals):
@@ -93,9 +105,12 @@ class Registers:
         # AWG is given to be 1024 lines long
         # TODO: define this constant in linien_common so it can be changed/accessed later?
 
-    # method used to write the sequence of configs from parameters.sequence_blocks
-    # when called, should iterate over the parameter parameters.sequence_blocks and...
-    # 1)
+    # method to send reset signal to the device
+    def reset_device(self):
+        self.set("logic_sequence_reset_seq", 0)
+        self.set("logic_sequence_reset_seq", 1)
+        self.set("logic_sequence_reset_seq", 0)
+        pass
 
     # convenience function to disarm/wipe certain sequences.
     def disarm_sequence(self, index):
@@ -151,11 +166,22 @@ class Registers:
         # rest of the values will be the actual instructions.
         instructions = sequence_blocks[1:]
 
+        # recall that the base_addr is the 2 MSB of the reg addr.
+        # dicatates where the intructions are being read from.
+        # ASSUMES THAT THE PROVIDED INDEX IS 1-4, INDEX 1
+        base_addr = (index - 1) << 7
         # iterate over the instructions in sequence_blocks.start (list)
-        i = 1
-        for inst in sequence_blocks:
-            # first, write the type of instruction to the base address
+        # base address should be determined by the index selected
+        # index can be 1,2,3,4
+        # this sets the
+        for inst in instructions:
+            # first, write the sin_en to the base address
             self.set("logic_sequence_fsm_reg_addr", base_addr)
+            self.set("logic_sequence_fsm_reg_data", inst["en_sin"])
+            self.set("logic_sequence_fsm_reg_wen", 1)
+            self.set("logic_sequence_fsm_reg_wen", 0)
+            # second, write the type of instruction to the base address offset by 1
+            self.set("logic_sequence_fsm_reg_addr", base_addr + 1)
             self.set("logic_sequence_fsm_reg_data", inst["type"])
             # pulse the w_en to load it into the BRAM
             self.set("logic_sequence_fsm_reg_wen", 1)
@@ -163,7 +189,7 @@ class Registers:
 
             # iterate equal to the number of parameters
             for i, params in enumerate(inst["params"]):
-                self.set("logic_sequence_fsm_reg_addr", base_addr + 1 + i)
+                self.set("logic_sequence_fsm_reg_addr", base_addr + 2 + i)
                 self.set("logic_sequence_fsm_reg_data", params)
                 self.set("logic_sequence_fsm_reg_wen", 1)
                 self.set("logic_sequence_fsm_reg_wen", 0)
@@ -305,7 +331,7 @@ class Registers:
             fast_b_invert=int(self.parameters.invert_b.value),
             # trigger on sweep
             scopegen_external_trigger=1,
-            gpio_p_oes=0b11111111,
+            gpio_p_oes=0b11100000,
             gpio_n_oes=0b11111111,
             gpio_p_outs=self.parameters.gpio_p_out.value,
             gpio_n_outs=self.parameters.gpio_n_out.value,
