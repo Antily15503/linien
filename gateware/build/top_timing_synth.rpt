@@ -1,8 +1,8 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
-| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
-| Date         : Mon Sep 28 17:30:19 2026
-| Host         : TejaskumarBabel running 64-bit major release  (build 9200)
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Wed Sep 30 15:34:09 2026
+| Host         : cachyos-x8664 running 64-bit CachyOS
 | Command      : report_timing_summary -file top_timing_synth.rpt
 | Design       : top
 | Device       : 7z020-clg400
@@ -140,7 +140,7 @@ Table of Contents
 
     WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
     -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
-     -5.966    -4223.431                   2545                32330       -0.757     -263.368                    426                32330        1.500        0.000                       0                 11282  
+     -7.067    -4419.450                   2584                34145       -0.757     -289.625                    463                34145        1.500        0.000                       0                 11848  
 
 
 Timing constraints are not met.
@@ -172,9 +172,9 @@ Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoin
 -----             -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
 clk125_p                                                                                                                                                        2.000        0.000                       0                     2  
   clk_1             1.090        0.000                      0                   80        0.148        0.000                      0                   80        1.500        0.000                       0                    84  
-  clk_2            -5.966    -4223.431                   2545                31406        0.045        0.000                      0                31406        3.500        0.000                       0                 10949  
+  clk_2            -7.067    -4419.450                   2584                33161        0.045        0.000                      0                33161        3.500        0.000                       0                 11515  
   clk_fb                                                                                                                                                        5.845        0.000                       0                     3  
-clk_fpga_0          2.360        0.000                      0                  488        0.132        0.000                      0                  488        3.500        0.000                       0                   244  
+clk_fpga_0          2.360        0.000                      0                  511        0.132        0.000                      0                  511        3.500        0.000                       0                   244  
 
 
 ------------------------------------------------------------------------------------------------
@@ -185,8 +185,8 @@ clk_fpga_0          2.360        0.000                      0                  4
 From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
 ----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
 clk_2         clk_1               1.196        0.000                      0                   64       -0.030       -0.957                     43                   64  
-clk_fpga_0    clk_2               4.183        0.000                      0                  679       -0.757     -262.410                    383                  679  
-clk_2         clk_fpga_0          1.685        0.000                      0                   34        0.271        0.000                      0                   34  
+clk_fpga_0    clk_2               4.180        0.000                      0                  716       -0.757     -288.668                    420                  716  
+clk_2         clk_fpga_0          2.049        0.000                      0                   34        0.271        0.000                      0                   34  
 
 
 ------------------------------------------------------------------------------------------------
@@ -277,12 +277,12 @@ Slack (MET) :             1.090ns  (required time - arrival time)
                          FDRE                                         r  linienmodule_decimate_decimation_counter_reg[7]/C
   -------------------------------------------------------------------    -------------------
                          FDRE (Prop_fdre_C_Q)         0.478     3.131 r  linienmodule_decimate_decimation_counter_reg[7]/Q
-                         net (fo=2, unplaced)         0.976     4.107    linienmodule_decimate_decimation_counter_reg_n_0_[7]
+                         net (fo=2, unplaced)         0.976     4.107    data7__0__0
                          LUT6 (Prop_lut6_I0_O)        0.295     4.402 r  linienmodule_decimate_output_i_7/O
                          net (fo=1, unplaced)         0.000     4.402    linienmodule_decimate_output_i_7_n_0
                          MUXF7 (Prop_muxf7_I1_O)      0.247     4.649 r  linienmodule_decimate_output_reg_i_3/O
                          net (fo=1, unplaced)         0.452     5.101    linienmodule_decimate_output_reg_i_3_n_0
-                         LUT5 (Prop_lut5_I3_O)        0.298     5.399 r  linienmodule_decimate_output_i_1/O
+                         LUT5 (Prop_lut5_I4_O)        0.298     5.399 r  linienmodule_decimate_output_i_1/O
                          net (fo=1, unplaced)         0.000     5.399    linienmodule_decimate_output_i_1_n_0
                          FDRE                                         r  linienmodule_decimate_output_reg/D
   -------------------------------------------------------------------    -------------------
@@ -400,7 +400,7 @@ High Pulse Width  Slow    FDRE/C             n/a            0.500         2.000 
 From Clock:  clk_2
   To Clock:  clk_2
 
-Setup :         2545  Failing Endpoints,  Worst Slack       -5.966ns,  Total Violation    -4223.431ns
+Setup :         2584  Failing Endpoints,  Worst Slack       -7.067ns,  Total Violation    -4419.450ns
 Hold  :            0  Failing Endpoints,  Worst Slack        0.045ns,  Total Violation        0.000ns
 PW    :            0  Failing Endpoints,  Worst Slack        3.500ns,  Total Violation        0.000ns
 ---------------------------------------------------------------------------------------------------
@@ -408,16 +408,16 @@ PW    :            0  Failing Endpoints,  Worst Slack        3.500ns,  Total Vio
 
 Max Delay Paths
 --------------------------------------------------------------------------------------
-Slack (VIOLATED) :        -5.966ns  (required time - arrival time)
+Slack (VIOLATED) :        -7.067ns  (required time - arrival time)
   Source:                 linienmodule_pid_only_mode_storage_full_reg/C
                             (rising edge-triggered cell FDRE clocked by clk_2  {rise@0.000ns fall@4.000ns period=8.000ns})
-  Destination:            linienmodule_pid_int_reg_reg[0]/D
+  Destination:            linienmodule_pid_int_reg_reg[0]/R
                             (rising edge-triggered cell FDRE clocked by clk_2  {rise@0.000ns fall@4.000ns period=8.000ns})
   Path Group:             clk_2
   Path Type:              Setup (Max at Slow Process Corner)
   Requirement:            8.000ns  (clk_2 rise@8.000ns - clk_2 rise@0.000ns)
-  Data Path Delay:        13.796ns  (logic 9.411ns (68.213%)  route 4.385ns (31.787%))
-  Logic Levels:           23  (CARRY4=17 DSP48E1=1 LUT2=3 LUT3=2)
+  Data Path Delay:        14.296ns  (logic 9.396ns (65.723%)  route 4.900ns (34.277%))
+  Logic Levels:           24  (CARRY4=18 DSP48E1=1 LUT2=3 LUT3=1 LUT4=1)
   Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
     Destination Clock Delay (DCD):    2.415ns = ( 10.415 - 8.000 ) 
     Source Clock Delay      (SCD):    2.653ns
@@ -440,7 +440,7 @@ Slack (VIOLATED) :        -5.966ns  (required time - arrival time)
                                                      -1.485     0.952 r  PLLE2_BASE/CLKOUT2
                          net (fo=1, unplaced)         0.800     1.752    clk_2
                          BUFG (Prop_bufg_I_O)         0.101     1.853 r  BUFG_4/O
-                         net (fo=11037, unplaced)     0.800     2.653    sys_clk
+                         net (fo=11603, unplaced)     0.800     2.653    sys_clk
                          FDRE                                         r  linienmodule_pid_only_mode_storage_full_reg/C
   -------------------------------------------------------------------    -------------------
                          FDRE (Prop_fdre_C_Q)         0.478     3.131 r  linienmodule_pid_only_mode_storage_full_reg/Q
@@ -496,20 +496,23 @@ Slack (VIOLATED) :        -5.966ns  (required time - arrival time)
                          CARRY4 (Prop_carry4_CI_CO[3])
                                                       0.117    13.441 r  linienmodule_pid_int_reg_reg[31]_i_2/CO[3]
                          net (fo=1, unplaced)         0.000    13.441    linienmodule_pid_int_reg_reg[31]_i_2_n_0
-                         CARRY4 (Prop_carry4_CI_O[3])
-                                                      0.331    13.772 r  linienmodule_pid_int_reg_reg[35]_i_2/O[3]
-                         net (fo=3, unplaced)         0.636    14.408    linienmodule_pid_int_sum[35]
-                         LUT2 (Prop_lut2_I1_O)        0.307    14.715 r  linienmodule_pid_int_reg[42]_i_21/O
-                         net (fo=1, unplaced)         0.000    14.715    linienmodule_pid_int_reg[42]_i_21_n_0
-                         CARRY4 (Prop_carry4_S[1]_CO[3])
-                                                      0.533    15.248 r  linienmodule_pid_int_reg_reg[42]_i_7/CO[3]
-                         net (fo=1, unplaced)         0.000    15.248    linienmodule_pid_int_reg_reg[42]_i_7_n_0
-                         CARRY4 (Prop_carry4_CI_CO[1])
-                                                      0.179    15.427 f  linienmodule_pid_int_reg_reg[42]_i_4/CO[1]
-                         net (fo=43, unplaced)        0.690    16.117    linienmodule_pid_int_reg1
-                         LUT3 (Prop_lut3_I0_O)        0.332    16.449 r  linienmodule_pid_int_reg[0]_i_1/O
-                         net (fo=1, unplaced)         0.000    16.449    linienmodule_pid_int_reg[0]_i_1_n_0
-                         FDRE                                         r  linienmodule_pid_int_reg_reg[0]/D
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    13.558 r  linienmodule_pid_int_reg_reg[35]_i_2/CO[3]
+                         net (fo=1, unplaced)         0.000    13.558    linienmodule_pid_int_reg_reg[35]_i_2_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    13.675 r  linienmodule_pid_int_reg_reg[39]_i_2/CO[3]
+                         net (fo=1, unplaced)         0.000    13.675    linienmodule_pid_int_reg_reg[39]_i_2_n_0
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.337    14.012 r  linienmodule_pid_int_reg_reg[42]_i_5/O[1]
+                         net (fo=3, unplaced)         0.629    14.641    linienmodule_pid_int_sum[41]
+                         LUT2 (Prop_lut2_I0_O)        0.306    14.947 r  linienmodule_pid_int_reg[42]_i_10/O
+                         net (fo=1, unplaced)         0.000    14.947    linienmodule_pid_int_reg[42]_i_10_n_0
+                         CARRY4 (Prop_carry4_S[0]_CO[1])
+                                                      0.458    15.405 r  linienmodule_pid_int_reg_reg[42]_i_4/CO[1]
+                         net (fo=25, unplaced)        0.377    15.782    linienmodule_pid_int_reg10_in
+                         LUT4 (Prop_lut4_I1_O)        0.332    16.114 r  linienmodule_pid_int_reg[42]_i_1/O
+                         net (fo=19, unplaced)        0.835    16.949    linienmodule_pid_int_reg[42]_i_1_n_0
+                         FDRE                                         r  linienmodule_pid_int_reg_reg[0]/R
   -------------------------------------------------------------------    -------------------
 
                          (clock clk_2 rise edge)      8.000     8.000 r  
@@ -523,16 +526,16 @@ Slack (VIOLATED) :        -5.966ns  (required time - arrival time)
                                                      -1.290     8.910 r  PLLE2_BASE/CLKOUT2
                          net (fo=1, unplaced)         0.760     9.669    clk_2
                          BUFG (Prop_bufg_I_O)         0.091     9.760 r  BUFG_4/O
-                         net (fo=11037, unplaced)     0.655    10.415    sys_clk
+                         net (fo=11603, unplaced)     0.655    10.415    sys_clk
                          FDRE                                         r  linienmodule_pid_int_reg_reg[0]/C
                          clock pessimism              0.093    10.508    
                          clock uncertainty           -0.069    10.439    
-                         FDRE (Setup_fdre_C_D)        0.044    10.483    linienmodule_pid_int_reg_reg[0]
+                         FDRE (Setup_fdre_C_R)       -0.557     9.882    linienmodule_pid_int_reg_reg[0]
   -------------------------------------------------------------------
-                         required time                         10.483    
-                         arrival time                         -16.449    
+                         required time                          9.882    
+                         arrival time                         -16.949    
   -------------------------------------------------------------------
-                         slack                                 -5.966    
+                         slack                                 -7.067    
 
 
 
@@ -541,9 +544,9 @@ Slack (VIOLATED) :        -5.966ns  (required time - arrival time)
 Min Delay Paths
 --------------------------------------------------------------------------------------
 Slack (MET) :             0.045ns  (arrival time - required time)
-  Source:                 xilinxmultiregimpl0_regs0_reg[0]/C
+  Source:                 xilinxmultiregimpl0_xilinxmultiregimpl00_reg[0]/C
                             (rising edge-triggered cell FDRE clocked by clk_2  {rise@0.000ns fall@4.000ns period=8.000ns})
-  Destination:            xilinxmultiregimpl0_regs1_reg[0]/D
+  Destination:            xilinxmultiregimpl0_xilinxmultiregimpl01_reg[0]/D
                             (rising edge-triggered cell FDRE clocked by clk_2  {rise@0.000ns fall@4.000ns period=8.000ns})
   Path Group:             clk_2
   Path Type:              Hold (Min at Fast Process Corner)
@@ -568,12 +571,12 @@ Slack (MET) :             0.045ns  (arrival time - required time)
                                                      -0.477     0.371 r  PLLE2_BASE/CLKOUT2
                          net (fo=1, unplaced)         0.337     0.708    clk_2
                          BUFG (Prop_bufg_I_O)         0.026     0.734 r  BUFG_4/O
-                         net (fo=11037, unplaced)     0.210     0.944    sys_clk
-                         FDRE                                         r  xilinxmultiregimpl0_regs0_reg[0]/C
+                         net (fo=11603, unplaced)     0.210     0.944    sys_clk
+                         FDRE                                         r  xilinxmultiregimpl0_xilinxmultiregimpl00_reg[0]/C
   -------------------------------------------------------------------    -------------------
-                         FDRE (Prop_fdre_C_Q)         0.147     1.091 r  xilinxmultiregimpl0_regs0_reg[0]/Q
-                         net (fo=1, unplaced)         0.081     1.172    xilinxmultiregimpl0_regs0[0]
-                         FDRE                                         r  xilinxmultiregimpl0_regs1_reg[0]/D
+                         FDRE (Prop_fdre_C_Q)         0.147     1.091 r  xilinxmultiregimpl0_xilinxmultiregimpl00_reg[0]/Q
+                         net (fo=1, unplaced)         0.081     1.172    xilinxmultiregimpl0_xilinxmultiregimpl00[0]
+                         FDRE                                         r  xilinxmultiregimpl0_xilinxmultiregimpl01_reg[0]/D
   -------------------------------------------------------------------    -------------------
 
                          (clock clk_2 rise edge)      0.000     0.000 r  
@@ -587,10 +590,10 @@ Slack (MET) :             0.045ns  (arrival time - required time)
                                                      -0.643     0.402 r  PLLE2_BASE/CLKOUT2
                          net (fo=1, unplaced)         0.355     0.757    clk_2
                          BUFG (Prop_bufg_I_O)         0.029     0.786 r  BUFG_4/O
-                         net (fo=11037, unplaced)     0.355     1.141    sys_clk
-                         FDRE                                         r  xilinxmultiregimpl0_regs1_reg[0]/C
+                         net (fo=11603, unplaced)     0.355     1.141    sys_clk
+                         FDRE                                         r  xilinxmultiregimpl0_xilinxmultiregimpl01_reg[0]/C
                          clock pessimism             -0.052     1.089    
-                         FDRE (Hold_fdre_C_D)         0.038     1.127    xilinxmultiregimpl0_regs1_reg[0]
+                         FDRE (Hold_fdre_C_D)         0.038     1.127    xilinxmultiregimpl0_xilinxmultiregimpl01_reg[0]
   -------------------------------------------------------------------
                          required time                         -1.127    
                          arrival time                           1.172    
@@ -684,11 +687,11 @@ Slack (MET) :             2.360ns  (required time - arrival time)
     PS7_X0Y0             PS7 (Prop_ps7_MAXIGP0ACLK_MAXIGP0AWSIZE[0])
                                                       1.430     3.130 r  system_processing_system7_0_0/inst/PS7_i/MAXIGP0AWSIZE[0]
                          net (fo=1, unplaced)         0.800     3.930    system_processing_system7_0_0/ps_axi_awsize[0]
-                         LUT6 (Prop_lut6_I5_O)        0.124     4.054 r  system_processing_system7_0_0/inst_i_4/O
+                         LUT6 (Prop_lut6_I5_O)        0.124     4.054 r  system_processing_system7_0_0/sys_wen_o_i_2/O
                          net (fo=4, unplaced)         0.926     4.980    axi_slave/wr_errorw
-                         LUT6 (Prop_lut6_I1_O)        0.124     5.104 r  axi_slave/ack_cnt[5]_i_4/O
+                         LUT6 (Prop_lut6_I1_O)        0.124     5.104 r  axi_slave/ack_cnt[4]_i_4/O
                          net (fo=6, unplaced)         0.481     5.585    system_processing_system7_0_0/ack
-                         LUT6 (Prop_lut6_I1_O)        0.124     5.709 r  system_processing_system7_0_0/ack_cnt[5]_i_1/O
+                         LUT6 (Prop_lut6_I1_O)        0.124     5.709 r  system_processing_system7_0_0/ack_cnt[4]_i_1/O
                          net (fo=5, unplaced)         0.804     6.513    axi_slave/SR[0]
                          FDRE                                         r  axi_slave/ack_cnt_reg[1]/R
   -------------------------------------------------------------------    -------------------
@@ -823,7 +826,7 @@ Slack (MET) :             1.196ns  (required time - arrival time)
                                                      -1.485     0.952 r  PLLE2_BASE/CLKOUT2
                          net (fo=1, unplaced)         0.800     1.752    clk_2
                          BUFG (Prop_bufg_I_O)         0.101     1.853 r  BUFG_4/O
-                         net (fo=11037, unplaced)     0.800     2.653    sys_clk
+                         net (fo=11603, unplaced)     0.800     2.653    sys_clk
                          FDRE                                         r  linienmodule_slow_decimation_storage_full_reg[1]/C
   -------------------------------------------------------------------    -------------------
                          FDRE (Prop_fdre_C_Q)         0.478     3.131 r  linienmodule_slow_decimation_storage_full_reg[1]/Q
@@ -832,7 +835,7 @@ Slack (MET) :             1.196ns  (required time - arrival time)
                          net (fo=1, unplaced)         0.000     4.120    linienmodule_decimate_output_i_7_n_0
                          MUXF7 (Prop_muxf7_I1_O)      0.247     4.367 r  linienmodule_decimate_output_reg_i_3/O
                          net (fo=1, unplaced)         0.452     4.819    linienmodule_decimate_output_reg_i_3_n_0
-                         LUT5 (Prop_lut5_I3_O)        0.298     5.117 r  linienmodule_decimate_output_i_1/O
+                         LUT5 (Prop_lut5_I4_O)        0.298     5.117 r  linienmodule_decimate_output_i_1/O
                          net (fo=1, unplaced)         0.000     5.117    linienmodule_decimate_output_i_1_n_0
                          FDRE                                         r  linienmodule_decimate_output_reg/D
   -------------------------------------------------------------------    -------------------
@@ -897,7 +900,7 @@ Slack (VIOLATED) :        -0.030ns  (arrival time - required time)
                                                      -0.477     0.371 r  PLLE2_BASE/CLKOUT2
                          net (fo=1, unplaced)         0.337     0.708    clk_2
                          BUFG (Prop_bufg_I_O)         0.026     0.734 r  BUFG_4/O
-                         net (fo=11037, unplaced)     0.210     0.944    sys_clk
+                         net (fo=11603, unplaced)     0.210     0.944    sys_clk
                          FDRE                                         r  linienmodule_slow_out_shifted_reg[9]/C
   -------------------------------------------------------------------    -------------------
                          FDRE (Prop_fdre_C_Q)         0.147     1.091 r  linienmodule_slow_out_shifted_reg[9]/Q
@@ -938,14 +941,14 @@ Slack (VIOLATED) :        -0.030ns  (arrival time - required time)
 From Clock:  clk_fpga_0
   To Clock:  clk_2
 
-Setup :            0  Failing Endpoints,  Worst Slack        4.183ns,  Total Violation        0.000ns
-Hold  :          383  Failing Endpoints,  Worst Slack       -0.757ns,  Total Violation     -262.410ns
+Setup :            0  Failing Endpoints,  Worst Slack        4.180ns,  Total Violation        0.000ns
+Hold  :          420  Failing Endpoints,  Worst Slack       -0.757ns,  Total Violation     -288.668ns
 ---------------------------------------------------------------------------------------------------
 
 
 Max Delay Paths
 --------------------------------------------------------------------------------------
-Slack (MET) :             4.183ns  (required time - arrival time)
+Slack (MET) :             4.180ns  (required time - arrival time)
   Source:                 red_pitaya_scope/i_bridge/addr_o_reg[16]/C
                             (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@4.000ns period=8.000ns})
   Destination:            red_pitaya_scope/set_b_filt_bb_reg[0]/CE
@@ -953,7 +956,7 @@ Slack (MET) :             4.183ns  (required time - arrival time)
   Path Group:             clk_2
   Path Type:              Setup (Max at Slow Process Corner)
   Requirement:            8.000ns  (clk_2 rise@8.000ns - clk_fpga_0 rise@0.000ns)
-  Data Path Delay:        4.094ns  (logic 1.137ns (27.772%)  route 2.957ns (72.228%))
+  Data Path Delay:        4.097ns  (logic 1.137ns (27.752%)  route 2.960ns (72.248%))
   Logic Levels:           4  (LUT2=1 LUT5=1 LUT6=2)
   Clock Path Skew:        0.715ns (DCD - SCD + CPR)
     Destination Clock Delay (DCD):    2.415ns = ( 10.415 - 8.000 ) 
@@ -977,15 +980,15 @@ Slack (MET) :             4.183ns  (required time - arrival time)
                          FDRE                                         r  red_pitaya_scope/i_bridge/addr_o_reg[16]/C
   -------------------------------------------------------------------    -------------------
                          FDRE (Prop_fdre_C_Q)         0.478     2.178 r  red_pitaya_scope/i_bridge/addr_o_reg[16]/Q
-                         net (fo=48, unplaced)        1.046     3.224    red_pitaya_scope/i_bridge/addr[16]
-                         LUT6 (Prop_lut6_I0_O)        0.295     3.519 f  red_pitaya_scope/i_bridge/set_b_hyst[13]_i_5/O
-                         net (fo=1, unplaced)         0.449     3.968    red_pitaya_scope/i_bridge/set_b_hyst[13]_i_5_n_0
-                         LUT5 (Prop_lut5_I4_O)        0.116     4.084 r  red_pitaya_scope/i_bridge/set_b_hyst[13]_i_3/O
-                         net (fo=8, unplaced)         0.457     4.541    red_pitaya_scope/i_bridge/set_b_hyst[13]_i_3_n_0
-                         LUT2 (Prop_lut2_I0_O)        0.124     4.665 r  red_pitaya_scope/i_bridge/set_dec[31]_i_2/O
-                         net (fo=3, unplaced)         0.467     5.132    red_pitaya_scope/i_bridge/set_dec[31]_i_2_n_0
-                         LUT6 (Prop_lut6_I0_O)        0.124     5.256 r  red_pitaya_scope/i_bridge/set_b_filt_bb[24]_i_1/O
-                         net (fo=25, unplaced)        0.538     5.794    red_pitaya_scope/i_bridge_n_92
+                         net (fo=53, unplaced)        1.049     3.227    red_pitaya_scope/i_bridge/addr[16]
+                         LUT6 (Prop_lut6_I0_O)        0.295     3.522 f  red_pitaya_scope/i_bridge/set_b_hyst[13]_i_5/O
+                         net (fo=1, unplaced)         0.449     3.971    red_pitaya_scope/i_bridge/set_b_hyst[13]_i_5_n_0
+                         LUT5 (Prop_lut5_I4_O)        0.116     4.087 r  red_pitaya_scope/i_bridge/set_b_hyst[13]_i_3/O
+                         net (fo=8, unplaced)         0.457     4.544    red_pitaya_scope/i_bridge/set_b_hyst[13]_i_3_n_0
+                         LUT2 (Prop_lut2_I0_O)        0.124     4.668 r  red_pitaya_scope/i_bridge/set_dec[31]_i_2/O
+                         net (fo=3, unplaced)         0.467     5.135    red_pitaya_scope/i_bridge/set_dec[31]_i_2_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.124     5.259 r  red_pitaya_scope/i_bridge/set_b_filt_bb[24]_i_1/O
+                         net (fo=25, unplaced)        0.538     5.797    red_pitaya_scope/i_bridge_n_86
                          FDRE                                         r  red_pitaya_scope/set_b_filt_bb_reg[0]/CE
   -------------------------------------------------------------------    -------------------
 
@@ -1000,16 +1003,16 @@ Slack (MET) :             4.183ns  (required time - arrival time)
                                                      -1.290     8.910 r  PLLE2_BASE/CLKOUT2
                          net (fo=1, unplaced)         0.760     9.669    clk_2
                          BUFG (Prop_bufg_I_O)         0.091     9.760 r  BUFG_4/O
-                         net (fo=11037, unplaced)     0.655    10.415    red_pitaya_scope/sys_clk
+                         net (fo=11603, unplaced)     0.655    10.415    red_pitaya_scope/sys_clk
                          FDRE                                         r  red_pitaya_scope/set_b_filt_bb_reg[0]/C
                          clock pessimism              0.000    10.415    
                          clock uncertainty           -0.235    10.180    
                          FDRE (Setup_fdre_C_CE)      -0.202     9.978    red_pitaya_scope/set_b_filt_bb_reg[0]
   -------------------------------------------------------------------
                          required time                          9.978    
-                         arrival time                          -5.794    
+                         arrival time                          -5.797    
   -------------------------------------------------------------------
-                         slack                                  4.183    
+                         slack                                  4.180    
 
 
 
@@ -1018,9 +1021,9 @@ Slack (MET) :             4.183ns  (required time - arrival time)
 Min Delay Paths
 --------------------------------------------------------------------------------------
 Slack (VIOLATED) :        -0.757ns  (arrival time - required time)
-  Source:                 bus_clk_bridge/addr_o_reg[2]/C
+  Source:                 bus_clk_bridge/addr_o_reg[12]/C
                             (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@4.000ns period=8.000ns})
-  Destination:            linienmodule_csr_adr_reg[0]/D
+  Destination:            linienmodule_csr_adr_reg[10]/D
                             (rising edge-triggered cell FDRE clocked by clk_2  {rise@0.000ns fall@4.000ns period=8.000ns})
   Path Group:             clk_2
   Path Type:              Hold (Min at Slow Process Corner)
@@ -1046,11 +1049,11 @@ Slack (VIOLATED) :        -0.757ns  (arrival time - required time)
                          net (fo=1, unplaced)         0.760     0.760    system_processing_system7_0_0/inst/FCLK_CLK_unbuffered[0]
                          BUFG (Prop_bufg_I_O)         0.091     0.851 r  system_processing_system7_0_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
                          net (fo=244, unplaced)       0.655     1.505    bus_clk_bridge/CLK
-                         FDRE                                         r  bus_clk_bridge/addr_o_reg[2]/C
+                         FDRE                                         r  bus_clk_bridge/addr_o_reg[12]/C
   -------------------------------------------------------------------    -------------------
-                         FDRE (Prop_fdre_C_Q)         0.385     1.890 r  bus_clk_bridge/addr_o_reg[2]/Q
-                         net (fo=1, unplaced)         0.317     2.208    linienmodule_sys_addr[2]
-                         FDRE                                         r  linienmodule_csr_adr_reg[0]/D
+                         FDRE (Prop_fdre_C_Q)         0.385     1.890 r  bus_clk_bridge/addr_o_reg[12]/Q
+                         net (fo=1, unplaced)         0.317     2.208    linienmodule_sys_addr[12]
+                         FDRE                                         r  linienmodule_csr_adr_reg[10]/D
   -------------------------------------------------------------------    -------------------
 
                          (clock clk_2 rise edge)      0.000     0.000 r  
@@ -1064,11 +1067,11 @@ Slack (VIOLATED) :        -0.757ns  (arrival time - required time)
                                                      -1.485     0.952 r  PLLE2_BASE/CLKOUT2
                          net (fo=1, unplaced)         0.800     1.752    clk_2
                          BUFG (Prop_bufg_I_O)         0.101     1.853 r  BUFG_4/O
-                         net (fo=11037, unplaced)     0.800     2.653    sys_clk
-                         FDRE                                         r  linienmodule_csr_adr_reg[0]/C
+                         net (fo=11603, unplaced)     0.800     2.653    sys_clk
+                         FDRE                                         r  linienmodule_csr_adr_reg[10]/C
                          clock pessimism              0.000     2.653    
                          clock uncertainty            0.235     2.888    
-                         FDRE (Hold_fdre_C_D)         0.077     2.965    linienmodule_csr_adr_reg[0]
+                         FDRE (Hold_fdre_C_D)         0.077     2.965    linienmodule_csr_adr_reg[10]
   -------------------------------------------------------------------
                          required time                         -2.965    
                          arrival time                           2.208    
@@ -1083,23 +1086,23 @@ Slack (VIOLATED) :        -0.757ns  (arrival time - required time)
 From Clock:  clk_2
   To Clock:  clk_fpga_0
 
-Setup :            0  Failing Endpoints,  Worst Slack        1.685ns,  Total Violation        0.000ns
+Setup :            0  Failing Endpoints,  Worst Slack        2.049ns,  Total Violation        0.000ns
 Hold  :            0  Failing Endpoints,  Worst Slack        0.271ns,  Total Violation        0.000ns
 ---------------------------------------------------------------------------------------------------
 
 
 Max Delay Paths
 --------------------------------------------------------------------------------------
-Slack (MET) :             1.685ns  (required time - arrival time)
-  Source:                 red_pitaya_scope/adc_a_buf_reg_0/CLKBWRCLK
+Slack (MET) :             2.049ns  (required time - arrival time)
+  Source:                 red_pitaya_scope/adc_b_q_buf_reg_2/CLKBWRCLK
                             (rising edge-triggered cell RAMB36E1 clocked by clk_2  {rise@0.000ns fall@4.000ns period=8.000ns})
-  Destination:            axi_slave/axi_rdata_o_reg[0]/D
+  Destination:            axi_slave/axi_rdata_o_reg[20]/D
                             (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@4.000ns period=8.000ns})
   Path Group:             clk_fpga_0
   Path Type:              Setup (Max at Slow Process Corner)
   Requirement:            8.000ns  (clk_fpga_0 rise@8.000ns - clk_2 rise@0.000ns)
-  Data Path Delay:        4.977ns  (logic 2.826ns (56.784%)  route 2.151ns (43.216%))
-  Logic Levels:           3  (LUT5=2 LUT6=1)
+  Data Path Delay:        4.613ns  (logic 2.702ns (58.577%)  route 1.911ns (41.423%))
+  Logic Levels:           2  (LUT6=2)
   Clock Path Skew:        -1.147ns (DCD - SCD + CPR)
     Destination Clock Delay (DCD):    1.505ns = ( 9.505 - 8.000 ) 
     Source Clock Delay      (SCD):    2.653ns
@@ -1124,19 +1127,17 @@ Slack (MET) :             1.685ns  (required time - arrival time)
                                                      -1.485     0.952 r  PLLE2_BASE/CLKOUT2
                          net (fo=1, unplaced)         0.800     1.752    clk_2
                          BUFG (Prop_bufg_I_O)         0.101     1.853 r  BUFG_4/O
-                         net (fo=11037, unplaced)     0.800     2.653    red_pitaya_scope/sys_clk
-                         RAMB36E1                                     r  red_pitaya_scope/adc_a_buf_reg_0/CLKBWRCLK
+                         net (fo=11603, unplaced)     0.800     2.653    red_pitaya_scope/sys_clk
+                         RAMB36E1                                     r  red_pitaya_scope/adc_b_q_buf_reg_2/CLKBWRCLK
   -------------------------------------------------------------------    -------------------
                          RAMB36E1 (Prop_ramb36e1_CLKBWRCLK_DOBDO[0])
-                                                      2.454     5.107 r  red_pitaya_scope/adc_a_buf_reg_0/DOBDO[0]
-                         net (fo=1, unplaced)         0.800     5.907    red_pitaya_scope/i_bridge/p_2_in[0]
-                         LUT5 (Prop_lut5_I2_O)        0.124     6.031 r  red_pitaya_scope/i_bridge/i_11_LOPT_REMAP/O
-                         net (fo=1, unplaced)         0.902     6.933    red_pitaya_scope/i_bridge/i_11/O_n
-                         LUT6 (Prop_lut6_I0_O)        0.124     7.057 r  red_pitaya_scope/i_bridge/i_0_LOPT_REMAP_7/O
-                         net (fo=1, unplaced)         0.449     7.506    axi_slave/linienmodule_scopegen_scope_sys_rdata[0]
-                         LUT5 (Prop_lut5_I3_O)        0.124     7.630 r  axi_slave/axi_rdata_o[0]_i_1/O
-                         net (fo=1, unplaced)         0.000     7.630    axi_slave/ps_sys_rdata[0]
-                         FDRE                                         r  axi_slave/axi_rdata_o_reg[0]/D
+                                                      2.454     5.107 r  red_pitaya_scope/adc_b_q_buf_reg_2/DOBDO[0]
+                         net (fo=2, unplaced)         0.800     5.907    red_pitaya_scope/i_bridge/adc_b_q_rd[4]
+                         LUT6 (Prop_lut6_I4_O)        0.124     6.031 f  red_pitaya_scope/i_bridge/i_5_LOPT_REMAP_2/O
+                         net (fo=1, unplaced)         1.111     7.142    red_pitaya_scope/i_bridge/i_5/O_n_2
+                         LUT6 (Prop_lut6_I3_O)        0.124     7.266 r  red_pitaya_scope/i_bridge/i_0_LOPT_REMAP_4/O
+                         net (fo=1, unplaced)         0.000     7.266    axi_slave/axi_rdata_o_reg[20]_0
+                         FDRE                                         r  axi_slave/axi_rdata_o_reg[20]/D
   -------------------------------------------------------------------    -------------------
 
                          (clock clk_fpga_0 rise edge)
@@ -1145,15 +1146,15 @@ Slack (MET) :             1.685ns  (required time - arrival time)
                          net (fo=1, unplaced)         0.760     8.760    system_processing_system7_0_0/inst/FCLK_CLK_unbuffered[0]
                          BUFG (Prop_bufg_I_O)         0.091     8.851 r  system_processing_system7_0_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
                          net (fo=244, unplaced)       0.655     9.505    axi_slave/CLK
-                         FDRE                                         r  axi_slave/axi_rdata_o_reg[0]/C
+                         FDRE                                         r  axi_slave/axi_rdata_o_reg[20]/C
                          clock pessimism              0.000     9.505    
                          clock uncertainty           -0.235     9.270    
-                         FDRE (Setup_fdre_C_D)        0.044     9.314    axi_slave/axi_rdata_o_reg[0]
+                         FDRE (Setup_fdre_C_D)        0.044     9.314    axi_slave/axi_rdata_o_reg[20]
   -------------------------------------------------------------------
                          required time                          9.314    
-                         arrival time                          -7.630    
+                         arrival time                          -7.266    
   -------------------------------------------------------------------
-                         slack                                  1.685    
+                         slack                                  2.049    
 
 
 
@@ -1195,7 +1196,7 @@ Slack (MET) :             0.271ns  (arrival time - required time)
                                                      -0.477     0.371 r  PLLE2_BASE/CLKOUT2
                          net (fo=1, unplaced)         0.337     0.708    clk_2
                          BUFG (Prop_bufg_I_O)         0.026     0.734 r  BUFG_4/O
-                         net (fo=11037, unplaced)     0.210     0.944    bus_clk_bridge/sys_clk
+                         net (fo=11603, unplaced)     0.210     0.944    bus_clk_bridge/sys_clk
                          FDRE                                         r  bus_clk_bridge/dst_done_reg/C
   -------------------------------------------------------------------    -------------------
                          FDRE (Prop_fdre_C_Q)         0.147     1.091 r  bus_clk_bridge/dst_done_reg/Q
