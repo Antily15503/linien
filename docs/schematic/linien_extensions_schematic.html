@@ -1,0 +1,617 @@
+<title>Linien Extensions Schematic</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600&display=swap">
+<style>
+/* Layout: one reading column of prose, figures break wider and scroll inside their own frame on phones. */
+:root{
+  --bg:#f5f6f4; --panel:#ffffff; --ink:#1d2830; --muted:#5d6b75; --rule:#d5dadb;
+  --new:#b0601c; --new-bg:#fbefe3;
+  --stock:#5f7482; --stock-bg:#eaeff2;
+  --ps:#2a7a68; --ps-bg:#e3f2ee;
+  --warn:#a3361f;
+  --sans:"IBM Plex Sans",system-ui,sans-serif;
+  --cond:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121719; --panel:#192024; --ink:#d9e1e5; --muted:#95a3ac; --rule:#2c363b;
+  --new:#e59a58; --new-bg:#2c2219; --stock:#8fa3b0; --stock-bg:#1f282d;
+  --ps:#5fc0a9; --ps-bg:#16292552; --warn:#ef7a62; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121719; --panel:#192024; --ink:#d9e1e5; --muted:#95a3ac; --rule:#2c363b;
+  --new:#e59a58; --new-bg:#2c2219; --stock:#8fa3b0; --stock-bg:#1f282d;
+  --ps:#5fc0a9; --ps-bg:#16292552; --warn:#ef7a62; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans)}
+.wrap{max-width:1280px;margin:0 auto;padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:var(--cond);font-weight:600;text-wrap:balance;line-height:1.2}
+h1{font-size:2rem;margin:0 0 .4rem}
+h2{font-size:1.35rem;margin:3rem 0 .6rem;display:flex;gap:.6rem;align-items:baseline}
+h2 .fig{font:500 .8rem var(--mono);color:var(--muted);letter-spacing:.04em}
+p,li{max-width:72ch}
+code{font:.88em var(--mono);background:var(--stock-bg);padding:.05em .3em;border-radius:3px}
+.lede{color:var(--muted);margin:0 0 1.4rem}
+.legend{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;font-size:.85rem;margin:0 0 1rem}
+.legend span{display:inline-flex;align-items:center;gap:.45rem}
+.sw{width:22px;height:14px;border:1.5px solid;border-radius:2px;display:inline-block}
+.sw.n{background:var(--new-bg);border-color:var(--new)} .sw.s{background:var(--stock-bg);border-color:var(--stock)}
+.sw.p{background:var(--ps-bg);border-color:var(--ps)} .sw.x{border-style:dashed;border-color:var(--muted)}
+.sw.b{height:0;border-width:3px 0 0;border-color:var(--ink);width:26px}
+figure{margin:0;background:var(--panel);border:1px solid var(--rule);border-radius:6px;overflow-x:auto}
+figure svg{display:block;width:100%;min-width:920px;height:auto;padding:12px;box-sizing:border-box}
+figure.sm svg{min-width:640px}
+figcaption{font-size:.86rem;color:var(--muted);padding:.7rem 1rem;border-top:1px solid var(--rule);max-width:none}
+.d{color:var(--ink)}
+.d text{fill:var(--ink);font:11.5px var(--mono)}
+.d .h{font:600 13.5px var(--sans)} .d .hs{font:600 12.5px var(--sans)}
+.d .s{font-size:10.5px;fill:var(--muted)} .d .m{text-anchor:middle} .d .e{text-anchor:end}
+.d .wl{font-size:10.5px;fill:var(--muted)}
+.d .wn{fill:var(--warn)}
+.d .n{fill:var(--new-bg);stroke:var(--new);stroke-width:1.5}
+.d .st{fill:var(--stock-bg);stroke:var(--stock);stroke-width:1.5}
+.d .p{fill:var(--ps-bg);stroke:var(--ps);stroke-width:1.5}
+.d .rn{fill:none;stroke:var(--new);stroke-width:1.2;stroke-dasharray:6 4}
+.d .rs{fill:none;stroke:var(--stock);stroke-width:1.2;stroke-dasharray:6 4}
+.d .rp{fill:var(--ps-bg);stroke:var(--ps);stroke-width:1;opacity:.55}
+.d .x{fill:none;stroke:var(--muted);stroke-width:1.3;stroke-dasharray:5 4}
+.d .w{fill:none;stroke:currentColor;stroke-width:1.4}
+.d .bus{fill:none;stroke:currentColor;stroke-width:5}
+.d .bun{fill:none;stroke:currentColor;stroke-width:3}
+.d .dot{fill:currentColor}
+.d .pin{fill:var(--panel);stroke:currentColor;stroke-width:1.3}
+.d .hot{stroke:var(--warn)}
+.d .cell{stroke:currentColor;stroke-width:1.2}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.two>*{min-width:0}
+@media (max-width:900px){.two{grid-template-columns:1fr}}
+.tbl{overflow-x:auto;border:1px solid var(--rule);border-radius:6px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:.84rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.45rem .7rem;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:600 .74rem var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--stock-bg)}
+td code,th code{background:none;padding:0}
+tr:last-child td{border-bottom:0}
+td.abs{color:var(--warn)}
+.issues{list-style:none;padding:0;display:grid;gap:.8rem}
+.issues li{border-left:3px solid var(--warn);padding:.3rem 0 .3rem .9rem;max-width:90ch}
+.issues b{font-weight:600}
+.where{font:.8rem var(--mono);color:var(--muted)}
+</style>
+
+<div class="wrap">
+<h1>Sequencer and temperature-loop gateware</h1>
+<p class="lede">Block schematic of what was added to Linien: the four-input TTL sequencer (<code>src/</code> SystemVerilog plus its Migen wrappers in <code>gateware/logic/</code>), the heater PWM and error sampler, and the PS scripts that drive them over CSRs. Signal names are the ones in the source.</p>
+
+<div class="legend" aria-label="Legend">
+  <span><i class="sw n"></i>Added by you</span>
+  <span><i class="sw s"></i>Stock Linien (lightly edited)</span>
+  <span><i class="sw p"></i>ARM PS software</span>
+  <span><i class="sw x"></i>Present but not wired / retired</span>
+  <span><i class="sw b"></i>Bus or bundle</span>
+</div>
+
+<!-- ================= FIG 1 ================= -->
+<h2><span class="fig">FIG 1</span>System view</h2>
+<figure>
+<svg class="d" viewBox="0 0 1240 830" role="img" aria-label="Top-level wiring: four TTL inputs enter TTLHandler, which snapshots Linien state and starts sequence_top; the sequence output replaces Linien's fast output on DAC_B while active; TempControl samples Linien and drives the heater PWM on GPIO_P5; PS scripts talk to all of it over the CSR bus.">
+<defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+
+<!-- PS band -->
+<rect class="rp" x="60" y="16" width="1160" height="84" rx="6"/>
+<text class="s e" x="1204" y="36">ARM PS · Linux userspace</text>
+<rect class="p" x="80" y="34" width="240" height="52" rx="4"/>
+<text class="hs m" x="200" y="56">linien-server</text><text class="s m" x="200" y="74">acquisition.py · registers.py</text>
+<rect class="p" x="350" y="34" width="270" height="52" rx="4" stroke-dasharray="5 4"/>
+<text class="hs m" x="485" y="56">sequence_relock.py</text><text class="s m" x="485" y="74">relock after seq_done · not called</text>
+<rect class="p" x="650" y="34" width="270" height="52" rx="4"/>
+<text class="hs m" x="785" y="56">temp_control_pwm.py</text><text class="s m" x="785" y="74">sample → leaky PID → duty</text>
+<path class="w" d="M200 86V128M485 86V128M785 86V128"/>
+<path class="bus" d="M80 128H1200"/>
+<text class="s e" x="1200" y="118">CSR bus (misoc)</text>
+
+<!-- SequenceExecutor region -->
+<rect class="rn" x="280" y="176" width="560" height="344" rx="6"/>
+<text class="h" x="292" y="492">SequenceExecutor</text><text class="s" x="292" y="508">logic/sequence.py</text>
+
+<!-- TTLHandler -->
+<rect class="n" x="310" y="225" width="210" height="225" rx="4"/>
+<text class="h" x="320" y="326">TTLHandler</text><text class="s" x="320" y="342">ttl_handler.py</text><text class="s" x="320" y="410">FSM · Fig. 4</text>
+<text x="316" y="266">i_ttl[3:0]</text>
+<text x="316" y="379">i_linien_*</text>
+<text class="e" x="514" y="274">o_fsm_start</text>
+<text class="e" x="514" y="314">o_active[3:0]</text>
+<text class="e" x="514" y="354">o_saved_dac_out</text>
+<text class="e" x="514" y="434">i_seq_done</text>
+
+<!-- CSR drops into executor -->
+<path class="w" d="M350 128V225" marker-end="url(#a1)"/>
+<text class="wl" x="356" y="148">arm[3:0]</text><text class="wl" x="356" y="162">→ i_enable</text>
+<path class="w" d="M480 225V128" marker-end="url(#a1)"/>
+<text class="wl" x="486" y="148">status_1..4</text><text class="wl" x="486" y="162">saved_* readback</text>
+<path class="w" d="M600 128V212H612" marker-end="url(#a1)"/>
+<text class="wl" x="606" y="148">num_blocks_1..4</text>
+<path class="bun" d="M740 128V225" marker-end="url(#a1)"/>
+<text class="wl" x="746" y="148">fsm_reg_*, awg_reg_*</text><text class="wl" x="746" y="162">sinusoid_*, reset_seq</text>
+
+<!-- num_blocks mux -->
+<polygon class="n" points="612,182 636,194 636,230 612,242"/>
+<path class="w" d="M624 310V238" marker-end="url(#a1)"/>
+<text class="wl" x="629" y="258">sel</text>
+<path class="w" d="M636 212H648V390H660" marker-end="url(#a1)"/>
+
+<!-- sequence_top -->
+<rect class="n" x="660" y="225" width="160" height="245" rx="4"/>
+<text class="h m" x="740" y="243">sequence_top</text><text class="s m" x="740" y="257">sequence_top.sv</text>
+<text x="666" y="274">i_start</text>
+<text x="666" y="314">i_active</text>
+<text x="666" y="354">i_init_v</text>
+<text x="666" y="394">i_num_blocks</text>
+<text x="666" y="434">o_seq_done</text>
+<text class="e" x="814" y="304">o_dac_drive</text>
+<text class="e" x="814" y="444">o_ref</text>
+<text class="s m" x="760" y="462">internals · Fig. 2</text>
+
+<!-- TTL <-> sequence_top wires -->
+<path class="w" d="M520 270H660" marker-end="url(#a1)"/>
+<path class="w" d="M520 310H660" marker-end="url(#a1)"/>
+<circle class="dot" cx="540" cy="310" r="3"/><circle class="dot" cx="624" cy="310" r="3"/>
+<path class="w" d="M520 350H660" marker-end="url(#a1)"/>
+<text class="wl m" x="575" y="344">v_lock</text>
+<path class="w" d="M660 430H520" marker-end="url(#a1)"/>
+<text class="wl m" x="580" y="424">1-clk pulse</text>
+
+<!-- GPIO TTL pins -->
+<rect class="pin" x="8" y="248" width="76" height="30" rx="3"/>
+<text class="s" x="14" y="260">GPIO_P[4:1]</text><text class="s" x="14" y="273">TTL in</text>
+<path class="w" d="M84 262H310" marker-end="url(#a1)"/>
+
+<!-- snapshot bundle from core -->
+<path class="bun" d="M660 640V560H240V375H310" marker-end="url(#a1)"/>
+<text class="wl e" x="232" y="440">snapshot taps</text>
+<text class="wl e" x="232" y="456">pid_out</text>
+<text class="wl e" x="232" y="470">pid.int_out</text>
+<text class="wl e" x="232" y="484">sweep.y</text>
+<text class="wl e" x="232" y="498">i_init_v_mux</text>
+
+<!-- active down into core -->
+<path class="w" d="M540 310V758H520" marker-end="url(#a1)"/>
+<path class="w" d="M540 684H520" marker-end="url(#a1)"/>
+<circle class="dot" cx="540" cy="684" r="3"/>
+<text class="wl" x="546" y="540">active[3:0]   pid_pause = active≠0</text>
+
+<!-- DAC_B mux -->
+<polygon class="st" points="920,280 944,292 944,332 920,344"/>
+<text class="wl m" x="932" y="272">active≠0</text>
+<path class="w" d="M820 300H920" marker-end="url(#a1)"/>
+<path class="w" d="M760 758H852V325H920" marker-end="url(#a1)"/>
+<text class="wl" x="858" y="520">limit_fast2.y</text>
+<path class="w" d="M944 312H1108" marker-end="url(#a1)"/>
+<circle class="dot" cx="1000" cy="312" r="3"/>
+<path class="w" d="M1000 312V372H1108" marker-end="url(#a1)"/>
+<path class="w" d="M820 440H1108" marker-end="url(#a1)"/>
+
+<!-- right pins -->
+<rect class="pin" x="1108" y="296" width="112" height="32" rx="3"/>
+<text class="s" x="1114" y="309">OUT2 · DAC_B</text><text class="s" x="1114" y="322">PZT drive</text>
+<rect class="pin" x="1108" y="356" width="112" height="32" rx="3"/>
+<text class="s" x="1114" y="369">ANALOG OUT0</text><text class="s" x="1114" y="382">slow mirror (ds0)</text>
+<rect class="pin" x="1108" y="424" width="112" height="32" rx="3"/>
+<text class="s" x="1114" y="437">OUT1 · DAC_A</text><text class="s" x="1114" y="450">sinusoid ref</text>
+<rect class="pin" x="1108" y="734" width="112" height="32" rx="3"/>
+<text class="s" x="1114" y="747">GPIO_P[5]</text><text class="s" x="1114" y="760">heater MOSFET</text>
+
+<!-- Linien core -->
+<rect class="rs" x="60" y="580" width="780" height="235" rx="6"/>
+<text class="h" x="72" y="604">Linien core</text><text class="s" x="162" y="604">stock, with gating edits</text>
+<rect class="pin" x="8" y="654" width="48" height="30" rx="3"/>
+<text class="s" x="14" y="666">IN1/2</text><text class="s" x="14" y="679">ADC</text>
+<path class="w" d="M56 668H80" marker-end="url(#a1)"/>
+<rect class="st" x="80" y="640" width="130" height="56" rx="4"/>
+<text class="hs m" x="145" y="664">demod + mix</text><text class="s m" x="145" y="682">fast_in chains</text>
+<path class="w" d="M210 668H230" marker-end="url(#a1)"/>
+<rect class="st" x="230" y="640" width="130" height="56" rx="4"/>
+<text class="hs m" x="295" y="664">error limit</text><text class="s m" x="295" y="682">limit_error_signal</text>
+<path class="w" d="M360 668H380" marker-end="url(#a1)"/>
+<rect class="st" x="380" y="640" width="140" height="56" rx="4"/>
+<text class="hs m" x="450" y="664">PID</text><text class="s m" x="450" y="682">int holds if active≠0</text>
+<path class="w" d="M520 660H560" marker-end="url(#a1)"/>
+<rect class="st" x="560" y="640" width="200" height="56" rx="4"/>
+<text class="hs m" x="660" y="664">i_init_v_mux</text><text class="s m" x="660" y="682">lock: pid+offset+sweep, sat14</text>
+<rect class="st" x="230" y="730" width="130" height="56" rx="4"/>
+<text class="hs m" x="295" y="754">autolock</text><text class="s m" x="295" y="772">lock_running</text>
+<rect class="st" x="380" y="730" width="140" height="56" rx="4"/>
+<text class="hs m" x="450" y="754">sweep</text><text class="s m" x="450" y="772">hold · sequence_stop</text>
+<rect class="st" x="560" y="730" width="200" height="56" rx="4"/>
+<text class="hs m" x="660" y="754">limit_fast2</text><text class="s m" x="660" y="772">normal fast output</text>
+
+<!-- core -> temp -->
+<path class="w" d="M760 650H900" marker-end="url(#a1)"/>
+<text class="wl m" x="808" y="644">control_i</text>
+<path class="w" d="M295 786V800H868V672H900" marker-end="url(#a1)"/>
+<text class="wl" x="390" y="812">lock_running ∧ ¬pid_pause ∧ active=0 → pid_active_i</text>
+
+<!-- TempControl -->
+<rect class="rn" x="880" y="580" width="210" height="235" rx="6"/>
+<text class="h" x="892" y="790">TempControl</text><text class="s" x="892" y="806">logic/temp_control.py</text>
+<rect class="n" x="900" y="612" width="170" height="70" rx="4"/>
+<text class="hs m" x="985" y="640">temp_sampler</text><text class="s m" x="985" y="658">2 ms wait · 2¹⁶ avg</text>
+<rect class="n" x="900" y="705" width="170" height="58" rx="4"/>
+<text class="hs m" x="985" y="730">temp_pwm</text><text class="s m" x="985" y="748">4096 clk · 30.5 kHz</text>
+<path class="w" d="M1040 612V128" marker-end="url(#a1)"/>
+<text class="wl e" x="1034" y="548">sample_data · count</text>
+<path class="w" d="M1075 128V720H1070" marker-end="url(#a1)"/>
+<text class="wl" x="1081" y="548">duty[11:0]</text>
+<path class="w" d="M1070 750H1108" marker-end="url(#a1)"/>
+</svg>
+<figcaption>Everything orange is yours. TTL pins <code>GPIO_P[1..4]</code> map to <code>i_ttl[0..3]</code>. While any <code>active</code> bit is set, the sequence output replaces <code>limit_fast2.y</code> on DAC_B (and on the ANALOG OUT0 mirror), the PID integrator holds, and the sweep freezes. <code>pid_out</code> etc. enter TTLHandler as one bundle of four snapshot taps. LEDs 0–3 show <code>arm | active</code> per slot; LEDs 4–5 show heater duty saturation from TempControl.</figcaption>
+</figure>
+
+<!-- ================= FIG 1A ================= -->
+<h2><span class="fig">FIG 1A</span>TTLHandler, sequence_top and control</h2>
+<figure>
+<svg class="d" viewBox="0 0 1100 520" role="img" aria-label="Five signals link the three modules: o_fsm_start, o_active, the num_blocks selection, v_lock and o_seq_done. sequence_top passes them straight through to control. control's own o_active output is left unconnected.">
+<defs><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+
+<!-- TTLHandler -->
+<rect class="n" x="40" y="60" width="240" height="380" rx="4"/>
+<text class="h" x="56" y="90">TTLHandler</text><text class="s" x="56" y="106">logic/ttl_handler.py</text>
+<text class="s" x="56" y="236">IDLE → SNAPSHOT →</text><text class="s" x="56" y="250">TRIGGER → ACTIVE (Fig. 4)</text>
+<path class="w" d="M8 150H40" marker-end="url(#a7)"/><text x="48" y="154">i_ttl[3:0]</text>
+<path class="w" d="M8 180H40" marker-end="url(#a7)"/><text x="48" y="184">i_enable ← arm</text>
+<path class="w" d="M8 290H40" marker-end="url(#a7)"/><text x="48" y="294">i_linien_*</text>
+<text class="e" x="272" y="124">o_fsm_start</text>
+<text class="e" x="272" y="194">o_active[3:0]</text>
+<text class="e" x="272" y="334">o_saved_dac_out</text>
+<text class="e" x="272" y="404">i_seq_done</text>
+
+<!-- glue -->
+<text class="s m" x="410" y="470">sequence.py glue</text>
+<path class="w" d="M280 120H620" marker-end="url(#a7)"/>
+<path class="w" d="M280 190H620" marker-end="url(#a7)"/>
+<circle class="dot" cx="320" cy="190" r="3"/><circle class="dot" cx="392" cy="190" r="3"/>
+<path class="w" d="M320 190V22" marker-end="url(#a7)"/>
+<text class="wl" x="328" y="30">also → DAC_B mux select · PID integrator hold · sweep freeze</text>
+<polygon class="n" points="380,236 404,248 404,272 380,284"/>
+<path class="w" d="M392 190V242" marker-end="url(#a7)"/><text class="wl" x="398" y="226">sel</text>
+<path class="w" d="M404 260H620" marker-end="url(#a7)"/>
+<path class="w" d="M340 500V260H380" marker-end="url(#a7)"/>
+<text class="wl m" x="340" y="514">num_blocks_1..4 (CSR)</text>
+<path class="w" d="M280 330H620" marker-end="url(#a7)"/><text class="wl m" x="432" y="324">v_lock</text>
+<path class="w" d="M620 400H280" marker-end="url(#a7)"/><text class="wl m" x="432" y="394">1 clk</text>
+
+<!-- sequence_top container -->
+<rect class="rn" x="460" y="50" width="610" height="440" rx="6"/>
+<text class="h" x="472" y="466">sequence_top</text><text class="s" x="472" y="481">sequence_top.sv · these five wires pass straight through</text>
+<g>
+<rect class="pin" x="457" y="117" width="6" height="6"/><rect class="pin" x="457" y="187" width="6" height="6"/>
+<rect class="pin" x="457" y="257" width="6" height="6"/><rect class="pin" x="457" y="327" width="6" height="6"/>
+<rect class="pin" x="457" y="397" width="6" height="6"/>
+</g>
+<text class="wl" x="470" y="114">i_start</text>
+<text class="wl" x="470" y="184">i_active</text>
+<text class="wl" x="470" y="254">i_num_blocks</text>
+<text class="wl" x="470" y="324">i_init_v</text>
+<text class="wl" x="470" y="394">o_seq_done</text>
+
+<!-- control -->
+<rect class="n" x="620" y="80" width="240" height="370" rx="4"/>
+<text class="h m" x="760" y="100">control</text><text class="s m" x="760" y="114">control.sv</text>
+<text x="628" y="124">i_start</text><text class="s" x="628" y="140">IDLE → ENABLE_CARRIER</text>
+<text x="628" y="194">i_active</text><text class="s" x="628" y="210">one-hot → slot = addr[8:7]</text>
+<text x="628" y="264">i_num_blocks</text><text class="s" x="628" y="280">last_block = (block_idx == n)</text>
+<text x="628" y="334">i_init_v_drive</text><text class="s" x="628" y="350">added to every block output</text>
+<text x="628" y="404">o_seq_done</text><text class="s" x="628" y="420">high for 1 clk in DONE</text>
+<text class="e" x="852" y="160">o_active</text>
+<text class="e" x="852" y="194">v_drive</text>
+<text class="e" x="852" y="244">o_en_dac_b</text>
+
+<!-- control right side -->
+<path class="w" d="M860 156H930"/>
+<path class="w hot" d="M930 150L942 162M942 150L930 162"/>
+<text class="s" x="950" y="154">left unconnected:</text><text class="s" x="950" y="168">drops low every block</text>
+<path class="w" d="M860 190H925" marker-end="url(#a7)"/>
+<circle class="n" cx="945" cy="190" r="20"/><text class="h m" x="945" y="195">Σ</text>
+<path class="w" d="M965 190H1096" marker-end="url(#a7)"/>
+<text class="m" x="1018" y="182">o_dac_drive</text><text class="wl m" x="1018" y="206">→ DAC_B mux</text>
+<rect class="x" x="890" y="250" width="110" height="50" rx="4"/>
+<text class="hs m" x="945" y="272">sinusoid</text><text class="s m" x="945" y="288">Fig. 2</text>
+<path class="w" d="M860 240H875V265H890" marker-end="url(#a7)"/>
+<path class="w" d="M945 250V210" marker-end="url(#a7)"/>
+<rect class="x" x="890" y="370" width="170" height="60" rx="4"/>
+<text class="s m" x="975" y="394">fsm_reg_file · 5 blocks</text><text class="s m" x="975" y="410">awg BRAM · Fig. 2</text>
+<path class="w" d="M862 400H888" marker-start="url(#a7)" marker-end="url(#a7)"/>
+<text class="s e" x="852" y="380">reads / param bus</text>
+</svg>
+<figcaption>Every handoff signal comes from TTLHandler's <code>o_active</code> or its state. The slot (address bits [8:7]) and <code>num_blocks</code> are both chosen by <code>o_active</code>, which turns on in the same clock as <code>o_fsm_start</code>, so control sees all of them correct on the clock it starts. <code>v_lock</code> was registered one clock earlier in <code>SNAPSHOT</code>. The DAC mux uses TTLHandler's <code>o_active</code>, because control's own <code>o_active</code> is 0 in <code>ENABLE_CARRIER</code> at the start of every block.</figcaption>
+</figure>
+
+<figure style="margin-top:1rem">
+<svg class="d" viewBox="0 0 920 270" role="img" aria-label="Timing of the handoff: TTLHandler goes IDLE, SNAPSHOT, TRIGGER; o_fsm_start pulses in TRIGGER and control leaves IDLE on the next clock; at the end control pulses o_seq_done in DONE and TTLHandler returns to IDLE one clock later, which is when DAC_B goes back to Linien.">
+<g style="stroke:var(--rule);stroke-width:1">
+<path d="M180 30V262M260 30V262M340 30V262M420 30V262M500 30V262M580 30V262M660 30V262M740 30V262M820 30V262M900 30V262"/>
+</g>
+<g>
+<text class="s m" x="220" y="20">n</text><text class="s m" x="300" y="20">n+1</text><text class="s m" x="380" y="20">n+2</text><text class="s m" x="460" y="20">n+3</text><text class="s m" x="540" y="20">n+4</text><text class="s m" x="620" y="20">…</text><text class="s m" x="700" y="20">m−1</text><text class="s m" x="780" y="20">m</text><text class="s m" x="860" y="20">m+1</text>
+</g>
+<text class="hs e" x="170" y="55">TTL state</text>
+<rect class="st" x="180" y="40" width="80" height="22"/><text class="s m" x="220" y="55">IDLE</text>
+<rect class="n" x="260" y="40" width="80" height="22"/><text class="s m" x="300" y="55">SNAPSHOT</text>
+<rect class="n" x="340" y="40" width="80" height="22"/><text class="s m" x="380" y="55">TRIGGER</text>
+<rect class="n" x="420" y="40" width="400" height="22"/><text class="m" x="620" y="55">ACTIVE</text>
+<rect class="st" x="820" y="40" width="80" height="22"/><text class="s m" x="860" y="55">IDLE</text>
+
+<text class="hs e" x="170" y="94">o_fsm_start</text>
+<polyline class="w" points="180,100 340,100 340,80 420,80 420,100 900,100"/>
+
+<text class="hs e" x="170" y="133">o_active</text>
+<rect class="st" x="180" y="118" width="160" height="22"/><text class="s m" x="260" y="133">0000</text>
+<rect class="n" x="340" y="118" width="480" height="22"/><text class="m" x="580" y="133">one-hot slot, e.g. 0001</text>
+<rect class="st" x="820" y="118" width="80" height="22"/><text class="s m" x="860" y="133">0000</text>
+
+<text class="hs e" x="170" y="173">control state</text>
+<rect class="st" x="180" y="158" width="240" height="22"/><text class="s m" x="300" y="173">IDLE (sees i_start at n+2)</text>
+<rect class="n" x="420" y="158" width="80" height="22"/><text class="s m" x="460" y="173">EN_CARRIER</text>
+<rect class="n" x="500" y="158" width="80" height="22"/><text class="s m" x="540" y="173">FETCH_TYPE</text>
+<rect class="n" x="580" y="158" width="80" height="22"/><text class="s m" x="620" y="173">blocks…</text>
+<rect class="n" x="660" y="158" width="80" height="22"/><text class="s m" x="700" y="173">CAPTURE</text>
+<rect class="n" x="740" y="158" width="80" height="22"/><text class="s m" x="780" y="173">DONE</text>
+<rect class="st" x="820" y="158" width="80" height="22"/><text class="s m" x="860" y="173">IDLE</text>
+
+<text class="hs e" x="170" y="212">o_seq_done</text>
+<polyline class="w" points="180,218 740,218 740,198 820,198 820,218 900,218"/>
+
+<text class="hs e" x="170" y="251">DAC_B source</text>
+<rect class="st" x="180" y="236" width="160" height="22"/><text class="s m" x="260" y="251">Linien</text>
+<rect class="n" x="340" y="236" width="480" height="22"/><text class="m" x="580" y="251">sequence_top o_dac_drive</text>
+<rect class="st" x="820" y="236" width="80" height="22"/><text class="s m" x="860" y="251">Linien</text>
+</svg>
+<figcaption>One clock is 8 ns. From n+2 through n+4, before the first block starts, DAC_B shows the hold value: <code>v_lock</code> plus an offset of 0. The exception is a previous sequence that ended with <code>direct_jump</code>. <code>prev_abs</code> is never cleared on a new start, so the hold reads absolute 0 for those clocks (<code>control.sv:318–321</code>).</figcaption>
+</figure>
+
+<!-- ================= FIG 2 ================= -->
+<h2><span class="fig">FIG 2</span>Inside sequence_top</h2>
+<figure>
+<svg class="d" viewBox="0 0 1200 620" role="img" aria-label="sequence_top internals: control FSM reads the 512 by 32 register file, loads one block's parameters over a shared bus, runs it, adds v_lock and saturates; an always-on sinusoid is summed on top before the DAC.">
+<defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+
+<!-- left pins -->
+<text class="s e" x="112" y="78">fsm_reg_* (CSR)</text>
+<path class="w" d="M116 74H140" marker-end="url(#a2)"/>
+<text class="s e" x="112" y="178">i_start</text><path class="w" d="M116 174H400" marker-end="url(#a2)"/>
+<text class="s e" x="112" y="208">i_active[3:0]</text><path class="w" d="M116 204H400" marker-end="url(#a2)"/>
+<text class="s e" x="112" y="238">i_num_blocks</text><path class="w" d="M116 234H400" marker-end="url(#a2)"/>
+<text class="s e" x="112" y="268">i_init_v (v_lock)</text><path class="w" d="M116 264H400" marker-end="url(#a2)"/>
+<text class="s e" x="112" y="294">o_seq_done</text><path class="w" d="M400 290H116" marker-end="url(#a2)"/>
+<text class="s e" x="112" y="574">awg_reg_* (CSR)</text><path class="w" d="M116 570H900" marker-end="url(#a2)"/>
+
+<!-- fsm reg file -->
+<rect class="n" x="140" y="40" width="160" height="80" rx="4"/>
+<text class="hs m" x="220" y="72">fsm_reg_file</text><text class="s m" x="220" y="90">bram 512 × 32</text><text class="s m" x="220" y="106">1-clk sync read</text>
+<path class="w" d="M400 88H300" marker-end="url(#a2)"/><text class="wl m" x="350" y="82">rd_addr</text>
+<path class="w" d="M300 110H400" marker-end="url(#a2)"/><text class="wl m" x="350" y="104">rd_data</text>
+
+<!-- control -->
+<rect class="n" x="400" y="40" width="220" height="260" rx="4"/>
+<text class="h m" x="510" y="64">control</text><text class="s m" x="510" y="80">control.sv</text>
+<text class="s m" x="510" y="108">9-state FSM · Fig. 3</text>
+<text class="s m" x="510" y="124">block_idx · param_idx · cur_type</text>
+<text class="s m" x="510" y="140">count ≥ dur → next block</text>
+<text class="e" x="614" y="164">v_drive</text><text class="s e" x="614" y="180">sat14(drive + v_lock)</text>
+<text class="e" x="614" y="244">o_en_dac_b</text>
+
+<!-- output summer -->
+<path class="w" d="M620 160H880" marker-end="url(#a2)"/>
+<circle class="n" cx="900" cy="160" r="20"/><text class="h m" x="900" y="165">Σ</text>
+<text class="wl" x="930" y="130">on overflow keeps FSM value</text>
+<path class="w" d="M920 160H1100" marker-end="url(#a2)"/>
+<text class="m" x="1030" y="152">o_dac_drive</text><text class="wl m" x="1030" y="176">→ DAC_B mux</text>
+
+<!-- sinusoid -->
+<text class="s" x="746" y="24">sinusoid_* (CSR, its own port)</text>
+<path class="w" d="M740 30V210" marker-end="url(#a2)"/>
+<path class="w" d="M620 240H700" marker-end="url(#a2)"/><text class="wl m" x="660" y="234">carrier_en</text>
+<rect class="n" x="700" y="210" width="170" height="90" rx="4"/>
+<text class="hs m" x="795" y="236">sinusoid</text><text class="s m" x="795" y="252">sinusoid.sv · NCO</text><text class="s m" x="795" y="268">ROM sin_lut 512 × 14</text><text class="s m" x="795" y="284">3-stage pipeline</text>
+<path class="w" d="M870 225H900V180" marker-end="url(#a2)"/><text class="wl" x="906" y="210">o_drive (gated by carrier_en)</text>
+<path class="w" d="M870 275H1100" marker-end="url(#a2)"/><text class="m" x="1000" y="268">o_ref</text><text class="wl m" x="1000" y="292">→ DAC_A (ungated)</text>
+
+<!-- param bus + en/active -->
+<path class="bus" d="M480 300V340"/><path class="bus" d="M160 340H1030"/>
+<text class="wl" x="1036" y="344">param bus · data[31:0] addr[3:0]</text>
+<path class="w" d="M560 300V356"/><path class="w" d="M160 356H1030"/>
+<text class="wl" x="1036" y="362">block_en / block_active (one-hot)</text>
+
+<!-- blocks -->
+<g>
+<path class="w" d="M195 340V390M235 356V390M345 340V390M385 356V390M495 340V390M535 356V390M645 340V390M685 356V390M945 340V390M985 356V390"/>
+<rect class="n" x="150" y="390" width="130" height="80" rx="4"/>
+<text class="hs m" x="215" y="414">delay</text><text class="s m" x="215" y="430">type 0</text><text class="m" x="215" y="450">p0 hold</text>
+<rect class="n" x="300" y="390" width="130" height="80" rx="4"/>
+<text class="hs m" x="365" y="414">linear_ramp</text><text class="s m" x="365" y="430">type 1</text><text class="m" x="365" y="448">v_start · v_step</text><text class="m" x="365" y="462">clk_div</text>
+<rect class="n" x="450" y="390" width="130" height="80" rx="4"/>
+<text class="hs m" x="515" y="414">direct_jump</text><text class="s m" x="515" y="430">type 2</text><text class="m" x="515" y="448">p0 target</text><text class="m wn" x="515" y="462">absolute</text>
+<rect class="n" x="600" y="390" width="130" height="80" rx="4"/>
+<text class="hs m" x="665" y="414">chirp_gen</text><text class="s m" x="665" y="430">type 3</text><text class="m" x="665" y="448">a · b</text><text class="m" x="665" y="462">rate · raterate</text>
+<rect class="x" x="750" y="390" width="130" height="80" rx="4"/>
+<text class="s m" x="815" y="420">type 4 retired</text><text class="s m" x="815" y="438">sinusoid now runs</text><text class="s m" x="815" y="452">outside the FSM</text>
+<rect class="n" x="900" y="390" width="130" height="80" rx="4"/>
+<text class="hs m" x="965" y="414">arb_wave</text><text class="s m" x="965" y="430">type 5</text><text class="m" x="965" y="448">p0 clk_div</text><text class="m" x="965" y="462">plays BRAM</text>
+</g>
+
+<!-- return drive bus -->
+<path class="w" d="M215 470V500M365 470V500M515 470V500M665 470V500M920 470V500"/>
+<path class="bun" d="M215 500H920"/>
+<circle class="dot" cx="440" cy="500" r="3.5"/>
+<path class="w" d="M440 500V300" marker-end="url(#a2)"/>
+<text class="wl" x="450" y="518">block_drive[6] → control picks [cur_type]</text>
+
+<!-- awg bram -->
+<rect class="n" x="900" y="540" width="130" height="60" rx="4"/>
+<text class="hs m" x="965" y="566">awg BRAM</text><text class="s m" x="965" y="584">1024 × 14</text>
+<path class="w" d="M945 470V540" marker-end="url(#a2)"/><text class="wl" x="950" y="530">addr</text>
+<path class="w" d="M995 540V470" marker-end="url(#a2)"/><text class="wl" x="1000" y="530">data</text>
+</svg>
+<figcaption>One block runs at a time. During <code>LOAD_PARAMS</code> the FSM streams words from the register file onto the shared bus with only that block's <code>block_en</code> bit set; during <code>START_BLOCK</code>/<code>WAIT_DONE</code> it raises <code>block_active</code> and counts to the block's duration. Every block output is a signed offset added to <code>v_lock</code> and saturated to 14 bits, except type 2, which drives an absolute value (<code>control.sv:338</code>). The sinusoid is summed after the FSM and only reaches the DAC when the current block's carrier flag is set.</figcaption>
+</figure>
+
+<!-- ================= FIG 3 + 4 ================= -->
+<h2><span class="fig">FIG 3</span>control FSM</h2>
+<figure>
+<svg class="d" viewBox="0 0 960 330" role="img" aria-label="control.sv state machine: IDLE waits for i_start, then ENABLE_CARRIER, FETCH_TYPE, LOAD_INIT, LOAD_PARAMS read the block's words from the register file, START_BLOCK and WAIT_DONE run it for its duration, CAPTURE_VDRIVE either loops to the next block or goes to DONE, which pulses o_seq_done.">
+<defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<g>
+<rect class="st" x="30" y="50" width="150" height="50" rx="25"/><text class="hs m" x="105" y="80">IDLE</text>
+<rect class="n" x="215" y="50" width="150" height="50" rx="25"/><text class="hs m" x="290" y="80">ENABLE_CARRIER</text>
+<rect class="n" x="400" y="50" width="150" height="50" rx="25"/><text class="hs m" x="475" y="80">FETCH_TYPE</text>
+<rect class="n" x="585" y="50" width="150" height="50" rx="25"/><text class="hs m" x="660" y="80">LOAD_INIT</text>
+<rect class="n" x="770" y="50" width="150" height="50" rx="25"/><text class="hs m" x="845" y="80">LOAD_PARAMS</text>
+<rect class="n" x="770" y="210" width="150" height="50" rx="25"/><text class="hs m" x="845" y="240">START_BLOCK</text>
+<rect class="n" x="585" y="210" width="150" height="50" rx="25"/><text class="hs m" x="660" y="240">WAIT_DONE</text>
+<rect class="n" x="400" y="210" width="150" height="50" rx="25"/><text class="hs m" x="475" y="240">CAPTURE_VDRIVE</text>
+<rect class="n" x="30" y="210" width="150" height="50" rx="25"/><text class="hs m" x="105" y="240">DONE</text>
+</g>
+<path class="w" d="M180 75H215" marker-end="url(#a3)"/><text class="wl m" x="197" y="44">i_start</text>
+<path class="w" d="M365 75H400" marker-end="url(#a3)"/>
+<path class="w" d="M550 75H585" marker-end="url(#a3)"/>
+<path class="w" d="M735 75H770" marker-end="url(#a3)"/>
+<path class="w" d="M815 50V28H875V50" marker-end="url(#a3)"/><text class="wl m" x="845" y="20">¬last_param</text>
+<path class="w" d="M905 100V210" marker-end="url(#a3)"/><text class="wl e" x="898" y="170">last_param: dur ← word</text>
+<path class="w" d="M770 235H735" marker-end="url(#a3)"/>
+<path class="w" d="M585 235H550" marker-end="url(#a3)"/>
+<path class="w" d="M400 235H180" marker-end="url(#a3)"/><text class="wl m" x="290" y="228">last_block</text>
+<path class="w" d="M440 210V170H250V100" marker-end="url(#a3)"/><text class="wl m" x="345" y="164">else: block_idx++</text>
+<path class="w" d="M60 210V100" marker-end="url(#a3)"/><text class="wl" x="66" y="160">1 clk</text>
+<path class="w" d="M630 260V285H690V260" marker-end="url(#a3)"/>
+<text class="wl m" x="660" y="300">count &lt; dur</text>
+<text class="s m" x="105" y="120">wait for i_start</text>
+<text class="s m" x="295" y="120">rd base+0</text>
+<text class="s m" x="475" y="120">rd base+1</text><text class="s m" x="475" y="134">latch carrier_en</text>
+<text class="s m" x="660" y="120">rd base+2</text><text class="s m" x="660" y="134">latch cur_type</text>
+<text class="s m" x="845" y="120">rd base+3+i</text><text class="s m" x="845" y="134">bus ← previous word</text>
+<text class="s m" x="845" y="280">block_active ← one-hot</text>
+<text class="s m" x="660" y="316">v_drive = sat14(drive + v_lock)</text>
+<text class="s m" x="475" y="280">hold ← last drive</text>
+<text class="s m" x="105" y="280">o_seq_done = 1</text>
+</svg>
+<figcaption>Each block costs 4 + N setup clocks (N = parameter count) before it starts, during which the DAC holds the previous block's last value plus <code>v_lock</code>. <code>base</code> is <code>{slot, block_idx, 3'b000}</code>, see Fig. 5.</figcaption>
+</figure>
+
+<h2><span class="fig">FIG 4</span>TTLHandler FSM</h2>
+<figure class="sm">
+<svg class="d" viewBox="0 0 900 310" role="img" aria-label="TTLHandler: IDLE waits for an armed rising edge, SNAPSHOT captures four Linien values, TRIGGER pulses o_fsm_start, ACTIVE holds o_active until i_seq_done.">
+<defs><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<rect class="n" x="80" y="40" width="220" height="64" rx="32"/><text class="hs m" x="190" y="66">IDLE</text><text class="s m" x="190" y="84">active = 0 · start = 0</text>
+<rect class="n" x="600" y="40" width="220" height="64" rx="32"/><text class="hs m" x="710" y="66">SNAPSHOT</text><text class="s m" x="710" y="84">active = 0 · start = 0</text>
+<rect class="n" x="600" y="210" width="220" height="64" rx="32"/><text class="hs m" x="710" y="236">TRIGGER</text><text class="s m" x="710" y="254">active = offset · start = 1</text>
+<rect class="n" x="80" y="210" width="220" height="64" rx="32"/><text class="hs m" x="190" y="236">ACTIVE</text><text class="s m" x="190" y="254">active = offset · start = 0</text>
+<path class="w" d="M300 72H600" marker-end="url(#a4)"/>
+<text class="wl m" x="450" y="62">any(armed ∧ priority_rising_edge)</text><text class="wl m" x="450" y="90">offset ← one-hot of winning pin</text>
+<path class="w" d="M710 104V210" marker-end="url(#a4)"/>
+<text class="wl" x="718" y="150">save pid_out, int_out,</text><text class="wl" x="718" y="164">sweep.y, dac_out</text>
+<path class="w" d="M600 242H300" marker-end="url(#a4)"/><text class="wl m" x="450" y="236">always</text>
+<path class="w" d="M190 210V104" marker-end="url(#a4)"/>
+<text class="wl" x="198" y="150">i_seq_done</text><text class="wl" x="198" y="164">offset ← 0</text>
+<path class="w" d="M80 60H50V86H80" marker-end="url(#a4)"/><text class="wl e" x="44" y="77">no edge</text>
+<path class="w" d="M80 230H50V256H80" marker-end="url(#a4)"/><text class="wl e" x="44" y="247">¬done</text>
+</svg>
+<figcaption>armed = <code>i_enable &amp; ~o_active</code>, so a slot cannot retrigger mid-sequence. TTL edges pass a 2-flop synchronizer and a priority encoder (lowest pin wins), giving 5 clocks (40 ns) from pin edge to <code>o_fsm_start</code>.</figcaption>
+</figure>
+
+<!-- ================= FIG 5 ================= -->
+<h2><span class="fig">FIG 5</span>Register-file layout</h2>
+<p>The PS programs sequences through <code>sequence_fsm_reg_addr/data/wen</code>. The 9-bit address packs three fields, so the four TTL slots each own a 16-block region.</p>
+<figure class="sm">
+<svg class="d" viewBox="0 0 760 150" role="img" aria-label="Register-file address bits: bits 8 to 7 are the TTL slot, bits 6 to 3 the block index, bits 2 to 0 the word offset within a block.">
+<g>
+<rect class="cell p" x="100" y="24" width="60" height="40"/><rect class="cell p" x="160" y="24" width="60" height="40"/>
+<rect class="cell n" x="220" y="24" width="60" height="40"/><rect class="cell n" x="280" y="24" width="60" height="40"/><rect class="cell n" x="340" y="24" width="60" height="40"/><rect class="cell n" x="400" y="24" width="60" height="40"/>
+<rect class="cell st" x="460" y="24" width="60" height="40"/><rect class="cell st" x="520" y="24" width="60" height="40"/><rect class="cell st" x="580" y="24" width="60" height="40"/>
+</g>
+<g class="m">
+<text class="m" x="130" y="49">8</text><text class="m" x="190" y="49">7</text><text class="m" x="250" y="49">6</text><text class="m" x="310" y="49">5</text><text class="m" x="370" y="49">4</text><text class="m" x="430" y="49">3</text><text class="m" x="490" y="49">2</text><text class="m" x="550" y="49">1</text><text class="m" x="610" y="49">0</text>
+</g>
+<text class="s e" x="90" y="49">addr</text>
+<path class="w" d="M104 74V82H216V74M224 74V82H456V74M464 74V82H636V74"/>
+<text class="hs m" x="160" y="102">slot</text><text class="s m" x="160" y="118">i_active one-hot → 0..3</text>
+<text class="hs m" x="340" y="102">block_idx</text><text class="s m" x="340" y="118">0 .. num_blocks_N</text>
+<text class="hs m" x="550" y="102">offset</text><text class="s m" x="550" y="118">word within block</text>
+</svg>
+<figcaption>Slot 0 ← TTL on <code>GPIO_P[1]</code> … slot 3 ← <code>GPIO_P[4]</code>. Address = slot·128 + block·8 + offset.</figcaption>
+</figure>
+
+<div class="tbl" style="margin-top:1rem">
+<table>
+<thead><tr><th>Offset</th><th>delay · 0</th><th>linear_ramp · 1</th><th>direct_jump · 2</th><th>chirp_gen · 3</th><th>arb_wave · 5</th></tr></thead>
+<tbody>
+<tr><td>0</td><td colspan="5"><code>carrier_en</code> (bit 0): sum the sinusoid into this block</td></tr>
+<tr><td>1</td><td colspan="5"><code>type</code> (low 3 bits)</td></tr>
+<tr><td>2</td><td>hold offset</td><td>v_start offset</td><td class="abs">target, absolute</td><td>a (start)</td><td>clk_div</td></tr>
+<tr><td>3</td><td>duration</td><td>v_step</td><td>duration</td><td>b (unused by logic)</td><td>duration</td></tr>
+<tr><td>4</td><td>–</td><td>clk_div</td><td>–</td><td>rate</td><td>–</td></tr>
+<tr><td>5</td><td>–</td><td>duration</td><td>–</td><td>raterate</td><td>–</td></tr>
+<tr><td>6</td><td>–</td><td>–</td><td>–</td><td>duration</td><td>–</td></tr>
+</tbody>
+</table>
+</div>
+<p style="font-size:.86rem;color:var(--muted)">Voltages are signed 14-bit DAC counts relative to <code>v_lock</code>; durations and dividers are 125 MHz clocks (8 ns). The AWG has no length word: it steps through BRAM at <code>clk_div</code> until the duration ends, so the PS sizes duration to the waveform.</p>
+
+<!-- ================= FIG 6 ================= -->
+<h2><span class="fig">FIG 6</span>Temperature loop</h2>
+<div class="two">
+<figure class="sm">
+<svg class="d" viewBox="0 0 900 190" role="img" aria-label="temp_sampler timing drawn to scale: after the PID state begins it waits 2 milliseconds, accumulates for 0.524 milliseconds, then publishes one sample, all inside an 8 millisecond PID window.">
+<path class="w" d="M30 70H60V40H860V70H880"/>
+<text class="s" x="64" y="32">pid_active_i  (one Linien PID window, ≈8 ms)</text>
+<rect class="st" x="60" y="92" width="200" height="34"/><text class="m" x="160" y="114">wait 250 000 clk</text>
+<rect class="n" x="260" y="92" width="52.4" height="34"/>
+<path class="w hot" d="M312.4 84V134"/>
+<text class="s" x="318" y="104">accumulate 2¹⁶ clk (524 µs)</text><text class="s" x="318" y="120">publish acc ≫ 12, count++</text>
+<path class="w" d="M60 150H860"/>
+<g><path class="w" d="M60 146V154M260 146V154M460 146V154M660 146V154M860 146V154"/>
+<text class="s m" x="60" y="172">0</text><text class="s m" x="260" y="172">2 ms</text><text class="s m" x="460" y="172">4 ms</text><text class="s m" x="660" y="172">6 ms</text><text class="s m" x="860" y="172">8 ms</text></g>
+</svg>
+<figcaption>Drawn to scale. One sample per PID-state entry (rising edge only). Output is signed 18-bit with 4 fractional bits (1/16 count).</figcaption>
+</figure>
+<div>
+<p style="margin-top:0"><b>PS side, <code>temp_control_pwm.py</code></b></p>
+<ul style="padding-left:1.1rem;margin:0">
+<li>Reads <code>sample_count</code>, <code>sample_data</code>, <code>sample_count</code> again and retries if the count moved (seqlock, because 3-byte CSR reads are not atomic).</li>
+<li>Skips the first samples after lock, averages a setpoint, then runs a leaky PID and writes <code>duty</code> = startup + correction, clamped to 0…4095.</li>
+<li><code>temp_pwm</code> latches duty only at the 4096-clock period boundary, so no runt pulses. Every exit path writes duty 0.</li>
+<li>Bit 5 of the <code>gpio_p_out</code> CSR must stay 0, or the pin is OR'd high and the heater latches on.</li>
+</ul>
+</div>
+</div>
+
+<!-- ================= CSR table ================= -->
+<h2><span class="fig">REF</span>CSR map for the additions</h2>
+<div class="tbl">
+<table>
+<thead><tr><th>Register (<code>logic_…</code> / top)</th><th>Dir</th><th>Width</th><th>Goes to</th></tr></thead>
+<tbody>
+<tr><td><code>sequence_arm</code></td><td>W</td><td>4</td><td>TTLHandler <code>i_enable</code>, one bit per slot</td></tr>
+<tr><td><code>sequence_status_1..4</code></td><td>R</td><td>2 each</td><td>bit0 active, bit1 armed</td></tr>
+<tr><td><code>sequence_saved_pid_out / _integrator / _sweep_pos / _dac_out</code></td><td>R</td><td>14 / 25 / 14 / 14</td><td>snapshot at trigger; <code>saved_dac_out</code> is <code>v_lock</code></td></tr>
+<tr><td><code>sequence_fsm_reg_addr / _data / _wen</code></td><td>W</td><td>9 / 32 / 1</td><td>fsm_reg_file write port (wen is level, not edge)</td></tr>
+<tr><td><code>sequence_awg_reg_addr / _data / _wen</code></td><td>W</td><td>10 / 14 / 1</td><td>awg BRAM write port</td></tr>
+<tr><td><code>sequence_num_blocks_1..4</code></td><td>W</td><td>4 each</td><td>last block index per slot, muxed by <code>active</code></td></tr>
+<tr><td><code>sequence_sinusoid_reg_addr / _data / _en / _active</code></td><td>W</td><td>4 / 32 / 1 / 1</td><td>sinusoid params (0 v_mid, 1 v_amp, 2 v_min, 3 v_max, 4 phase_inc)</td></tr>
+<tr><td><code>sequence_reset_seq</code></td><td>W</td><td>1</td><td>holds sequence_top in reset</td></tr>
+<tr><td><code>sequence_init_v</code></td><td>W</td><td>14</td><td>legacy, unused</td></tr>
+<tr><td><code>temp_control_duty</code></td><td>W</td><td>12</td><td>temp_pwm duty</td></tr>
+<tr><td><code>temp_control_sample_data / _sample_count</code></td><td>R</td><td>18 / 8</td><td>temp_sampler output</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- ================= Issues ================= -->
+<h2><span class="fig">NOTE</span>Loose ends the drawing turned up</h2>
+<ul class="issues">
+<li><b>TempControl samples the DAC value, not the error signal.</b> <code>control_in</code> is wired to <code>i_init_v_mux</code>, while the comment above it and your PDF say demodulated error. Commit <code>78cfc037</code> suggests the switch was deliberate, so the comment is likely the stale part. <span class="where">gateware/linien_module.py:479–490</span></li>
+<li><b>direct_jump ignores v_lock.</b> Type 2 bypasses the offset add, and the hold after it stays absolute too. The header comment says every block is an offset. <span class="where">src/control.sv:9–17, 320, 338</span></li>
+<li><b>Register-file write enable is level-sensitive.</b> <code>fsm_reg_wen</code> goes straight to the BRAM, so while it is 1 every clock writes the current addr/data. The PS must clear wen before changing the address. <code>src/regfile_adapter.py</code> has the edge detector but is not instantiated and references an undefined <code>self.num_blocks</code>. <span class="where">gateware/logic/sequence.py · src/regfile_adapter.py:77</span></li>
+<li><b>Sinusoid overflow drops the sinusoid rather than clamping.</b> On 14-bit overflow the output falls back to the FSM value alone, which is a jump of up to one amplitude. <span class="where">src/sequence_top.sv:231</span></li>
+<li><b>Relock is not hooked up.</b> The call to <code>handle_sequence_done()</code> is commented out, and <code>is_sequence_active()</code> masks a bool with <code>0b01</code>, which only works by accident. <span class="where">linien_server/acquisition.py:119 · src/sequence_relock.py:44</span></li>
+<li><b>Stale memory map in bram.sv.</b> The header still describes offset 0 = type and num_blocks at 0x80. Fig. 5 is the current layout. <span class="where">src/bram.sv:9–22</span></li>
+<li><b>Scope GPIO trigger is still on GPIO_P[0]</b> while the TTLs moved to pins 1–4. <span class="where">gateware/linien_module.py:532</span></li>
+</ul>
+</div>

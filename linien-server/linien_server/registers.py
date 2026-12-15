@@ -122,6 +122,12 @@ class Registers:
     # write_sequence should now have the index of which instruction its writing to as its first argument.
     # use _sequence_length to maintain length of each sequence.
     def write_sequence_config(self):
+
+        if not self.parameters.lock.value:
+            raise RuntimeError(
+                "FSM regfile is only writable while the PID lock is active"
+            )
+
         # maintain a local key-value dictionary for type of nistruction and number of parameters
         self.set("logic_sequence_fsm_reg_wen", 0)
         stride = 8
