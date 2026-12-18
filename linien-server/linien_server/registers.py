@@ -15,6 +15,7 @@
 # You should have received a copy of the GNU General Public License
 # along with Linien.  If not, see <http://www.gnu.org/licenses/>.
 
+import time
 from typing import Optional
 
 import numpy as np
@@ -137,6 +138,15 @@ class Registers:
         index = sequence_blocks[0]
         if index not in range(1, 5):
             raise ValueError(f"sequence index must be 1-4, got {index}")
+
+        # only write in sweep or PID: wait for any running sequence to finish
+        deadline = time.time() + 5.0
+        while self.acquisition.sequence_relock.is_sequence_active():
+            if time.time() > deadline:
+                raise RuntimeError(
+                    "FSM regfile not written: sequence still running after 5 s"
+                )
+            time.sleep(0.001)
 
         # de-arm the signal being written to
         self._armed_sequence = self._armed_sequence & (~(1 << (index - 1)))
