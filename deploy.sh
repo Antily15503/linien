@@ -11,7 +11,7 @@ if [ gateware/linien_module.py -nt linien-server/linien_server/gateware.bin ]; t
   exit 1
 fi
 
-PITAYA="root@rp-f0edf0.local"
+PITAYA="root@rp-f0ff96.local"
 REMOTE="/usr/local/lib/python3.10/dist-packages/linien_server/"
 REMOTE_COMMON="/usr/local/lib/python3.10/dist-packages/linien_common/"
 DEPLOY_MARKER="$(dirname "$0")/.last_deploy"
@@ -42,12 +42,8 @@ FILES_TO_SYNC=(
 for entry in "${FILES_TO_SYNC[@]}"; do
   local_path="${entry%%:*}"
   remote_dir="${entry#*:}"
-  if [ ! -f "$DEPLOY_MARKER" ] || [ "$local_path" -nt "$DEPLOY_MARKER" ]; then
-    echo "  copying $local_path"
-    scp "$local_path" "$PITAYA:$remote_dir"
-  else
-    echo "  skipping $local_path (unchanged)"
-  fi
+
+  scp "$local_path" "$PITAYA:$remote_dir"
 done
 
 # Standalone temperature loop. Not part of the linien_server package -- it just

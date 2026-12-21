@@ -1,8 +1,8 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
-| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
-| Date         : Wed Sep 30 15:35:14 2026
-| Host         : cachyos-x8664 running 64-bit CachyOS
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Sun Dec 20 18:00:47 2026
+| Host         : TejaskumarBabel running 64-bit major release  (build 9200)
 | Command      : report_utilization -hierarchical -file top_utilization_hierarchical_place.rpt
 | Design       : top
 | Device       : xc7z020clg400-1
@@ -22,12 +22,12 @@ Table of Contents
 +------------------------+------------------+------------+------------+---------+------+-------+--------+--------+------------+
 |        Instance        |      Module      | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs  | RAMB36 | RAMB18 | DSP Blocks |
 +------------------------+------------------+------------+------------+---------+------+-------+--------+--------+------------+
-| top                    |            (top) |      11873 |      11873 |       0 |    0 | 12083 |     35 |      3 |         97 |
-|   (top)                |            (top) |       9559 |       9559 |       0 |    0 | 10208 |      7 |      0 |         95 |
-|   axi_slave            |        axi_slave |        104 |        104 |       0 |    0 |   148 |      0 |      0 |          0 |
-|   red_pitaya_scope     | red_pitaya_scope |       1306 |       1306 |       0 |    0 |   903 |     28 |      0 |          0 |
-|     (red_pitaya_scope) | red_pitaya_scope |       1095 |       1095 |       0 |    0 |   841 |     28 |      0 |          0 |
-|     i_bridge           | bus_clk_bridge_0 |        211 |        211 |       0 |    0 |    62 |      0 |      0 |          0 |
+| top                    |            (top) |      11880 |      11880 |       0 |    0 | 12174 |     35 |      3 |         97 |
+|   (top)                |            (top) |       9563 |       9563 |       0 |    0 | 10299 |      7 |      0 |         95 |
+|   axi_slave            |        axi_slave |        105 |        105 |       0 |    0 |   148 |      0 |      0 |          0 |
+|   red_pitaya_scope     | red_pitaya_scope |       1309 |       1309 |       0 |    0 |   903 |     28 |      0 |          0 |
+|     (red_pitaya_scope) | red_pitaya_scope |       1094 |       1094 |       0 |    0 |   841 |     28 |      0 |          0 |
+|     i_bridge           | bus_clk_bridge_0 |        215 |        215 |       0 |    0 |    62 |      0 |      0 |          0 |
 |   sequence_top         |     sequence_top |        648 |        648 |       0 |    0 |   675 |      0 |      3 |          2 |
 |     u_arb_wave         |         arb_wave |         52 |         52 |       0 |    0 |    75 |      0 |      0 |          0 |
 |     u_chirp_gen        |        chirp_gen |         98 |         98 |       0 |    0 |   161 |      0 |      0 |          0 |
