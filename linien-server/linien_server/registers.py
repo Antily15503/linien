@@ -15,7 +15,6 @@
 # You should have received a copy of the GNU General Public License
 # along with Linien.  If not, see <http://www.gnu.org/licenses/>.
 
-import time
 from typing import Optional
 
 import numpy as np
@@ -71,6 +70,9 @@ class Registers:
             self.acquisition.exposed_set_fetch_additional_signals, call_immediately=True
         )
 
+        # sequences submitted while the PID is off; written when lock turns on
+        self._pending_sequences: dict[int, list] = {}
+        self.parameters.lock.add_callback(self._flush_pending_sequences)
 
         self.parameters.dual_channel.add_callback(
             self.acquisition.exposed_set_dual_channel, call_immediately=True
@@ -125,6 +127,29 @@ class Registers:
     # write_sequence should now have the index of which instruction its writing to as its first argument.
     # use _sequence_length to maintain length of each sequence.
     def write_sequence_config(self, sequence_blocks=None):
+        """        
+        
+        if not self.parameters.lock.value:
+            raise RuntimeError(
+                "FSM regfile is only writable while the PID lock is active"
+            )
+            
+        """
+        if sequence_blocks is None:
+            sequence_blocks = list(self.parameters.sequence_blocks.value)
+        index = sequence_blocks[0]
+
+        if index not in range(1, 5):
+            raise ValueError(f"sequence index must be 1-4, got {index}")
+
+        # queue enabled and PID off: hold it, newest submission per index wins
+        if self.parameters.sequence_queue_enabled.value and not self.parameters.lock.value:
+            self._pending_sequences[index] = sequence_blocks
+            print(f"FSM regfile: sequence {index} queued until PID lock is on")
+            return
+        # written directly now, so drop any older queued copy of this index
+        self._pending_sequences.pop(index, None)
+
         self.set("logic_sequence_fsm_reg_wen", 0)
         stride = 8
         # set the arm to 0
@@ -134,19 +159,7 @@ class Registers:
         # WAIT, note that this means *each time* a seqeunce is writte,
         # it "dearms" all the others!
         # instead, disarm only the signal being written to right now.
-        sequence_blocks = self.parameters.sequence_blocks.value
-        index = sequence_blocks[0]
-        if index not in range(1, 5):
-            raise ValueError(f"sequence index must be 1-4, got {index}")
 
-        # only write in sweep or PID: wait for any running sequence to finish
-        deadline = time.time() + 5.0
-        while self.acquisition.sequence_relock.is_sequence_active():
-            if time.time() > deadline:
-                raise RuntimeError(
-                    "FSM regfile not written: sequence still running after 5 s"
-                )
-            time.sleep(0.001)
 
         # de-arm the signal being written to
         self._armed_sequence = self._armed_sequence & (~(1 << (index - 1)))
@@ -191,7 +204,13 @@ class Registers:
         # CHANGES: now num_blocks has to be specified for each sequence.
         self.set(f"logic_sequence_num_blocks_{index}", len(instructions) - 1)
 
-
+    def _flush_pending_sequences(self, locked):
+        if not locked or not self._pending_sequences:
+            return
+        pending, self._pending_sequences = self._pending_sequences, {}
+        for index in sorted(pending):
+            self.write_sequence_config(pending[index])
+            print(f"FSM regfile: queued sequence {index} written")
 
     def write_sinusoid_config(self):
         self.set("logic_sequence_sinusoid_reg_addr", 0000)

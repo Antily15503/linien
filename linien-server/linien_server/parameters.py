@@ -615,6 +615,9 @@ class Parameters:
         # pre-sequence?
         self.sequence_init_v = Parameter(start=0, min_=0, max_=(2**14) - 1)
 
+        # True: hold sequence writes until the PID is locked. False: write immediately.
+        self.sequence_queue_enabled = Parameter(start=False, restorable=False)
+
         # ------------------- SINUSOID MODULATION PARAMETERS ------------------------------
         # these parameters are used to program the sinusoid generator, which
         # is intended to run in the background and be superimposed with the

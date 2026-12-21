@@ -205,6 +205,16 @@ class SequencePanel(QtWidgets.QWidget):
         self._status.setStyleSheet("color: gray; font-size: 10px;")
         main_layout.addWidget(self._status)
 
+        # queue: hold sequence writes until the PID lock is on
+        self._queue_checkbox = QtWidgets.QCheckBox("Queue writes until PID is locked")
+        self._queue_checkbox.setToolTip(
+            "On: a sequence sent while the PID is off is written when the lock turns on.\n"
+            "Off: sequences are written immediately, even while unlocked."
+        )
+        self._queue_checkbox.setEnabled(False)
+        self._queue_checkbox.toggled.connect(self._on_queue_toggled)
+        main_layout.addWidget(self._queue_checkbox)
+
         # arm + send buttons
         btn_row = QtWidgets.QHBoxLayout()
         self._send_btn = QtWidgets.QPushButton("Send Sequence")
@@ -236,6 +246,16 @@ class SequencePanel(QtWidgets.QWidget):
         self.parameters = app.parameters
         self._send_btn.setEnabled(True)
         self._arm_btn.setEnabled(True)
+
+        # show the server's current queue setting without echoing it back
+        self._queue_checkbox.blockSignals(True)
+        self._queue_checkbox.setChecked(bool(self.parameters.sequence_queue_enabled.value))
+        self._queue_checkbox.blockSignals(False)
+        self._queue_checkbox.setEnabled(True)
+
+    def _on_queue_toggled(self, checked):
+        if self.parameters is not None:
+            self.parameters.sequence_queue_enabled.value = checked
 
     def _add_block(self, block_dict=None):
         row = BlockRow()
