@@ -108,11 +108,49 @@ class LinienApp(QtWidgets.QApplication):
             QtCore.QTimer.singleShot(1000 * 60 * 60, self.check_for_new_version)
 
 
+def choose_interface():
+    """lock2ha: ask "single lock" or "lock2ha" before the real app is created.
+
+    The app class depends on the answer, so the dialog runs in a temporary
+    QApplication that is destroyed again before the real app starts.
+    Returns SINGLE_LOCK, LOCK2HA or None (dialog closed).
+    """
+    from linien_gui.double_lock_ui.mode_dialog import ask_mode
+    from PyQt5 import sip
+
+    temporary_app = QtWidgets.QApplication(sys.argv)
+    mode = ask_mode()
+    temporary_app.processEvents()
+    sip.delete(temporary_app)
+    return mode
+
+
+def run_lock2ha():
+    """lock2ha: start the two-window GUI from linien_gui/double_lock_ui."""
+    from linien_gui.double_lock_ui.double_lock_app import DoubleLockApp
+
+    app = DoubleLockApp(sys.argv)
+    logger.info("Starting Linien GUI (lock2ha)")
+
+    # catch ctrl-c and shutdown
+    signal.signal(signal.SIGINT, signal.SIG_DFL)
+    sys.exit(app.exec_())
+
+
 # ignore type, otherwise "Argument 1 has incompatible type "Callable[[int, bool, str |
 # None, bool], Any]"; expected <nothing>" is raised for click 8.1.4.
 @click.command("linien")  # type: ignore[arg-type]
 @click.version_option(__version__)
 def main():
+    # lock2ha: choose the interface first; "single lock" continues exactly as before
+    from linien_gui.double_lock_ui.mode_dialog import LOCK2HA
+
+    mode = choose_interface()
+    if mode is None:  # chooser closed without picking an interface
+        sys.exit(0)
+    if mode == LOCK2HA:
+        run_lock2ha()
+
     app = LinienApp(sys.argv)
     logger.info("Starting Linien GUI")
 
