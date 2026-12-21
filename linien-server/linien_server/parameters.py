@@ -282,7 +282,7 @@ class Parameters:
 
         # ------------------- SWEEP PARAMETERS -----------------------------------------
 
-        self.sweep_amplitude = Parameter(min_=0.001, max_=1, start=1, loggable=True)
+        self.sweep_amplitude = Parameter(min_=0.001, max_=1, start=0.01, loggable=True)
         """
         Amplitude of the sweep in units of 0.5 * Vpp of the output (2 V for fast outputs
         (range +/- 1 V) and 0.9 V for slow outputs (range 0 V to 1.8 V)). That means an
@@ -614,6 +614,9 @@ class Parameters:
         # set the sequence_init_v parameter to the initial voltage
         # pre-sequence?
         self.sequence_init_v = Parameter(start=0, min_=0, max_=(2**14) - 1)
+
+        # True: hold sequence writes until the PID is locked. False: write immediately.
+        self.sequence_queue_enabled = Parameter(start=False, restorable=False)
 
         # ------------------- SINUSOID MODULATION PARAMETERS ------------------------------
         # these parameters are used to program the sinusoid generator, which

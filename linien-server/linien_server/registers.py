@@ -142,11 +142,13 @@ class Registers:
         if index not in range(1, 5):
             raise ValueError(f"sequence index must be 1-4, got {index}")
 
-        # PID off: hold it, newest submission per index wins
-        if not self.parameters.lock.value:
+        # queue enabled and PID off: hold it, newest submission per index wins
+        if self.parameters.sequence_queue_enabled.value and not self.parameters.lock.value:
             self._pending_sequences[index] = sequence_blocks
             print(f"FSM regfile: sequence {index} queued until PID lock is on")
             return
+        # written directly now, so drop any older queued copy of this index
+        self._pending_sequences.pop(index, None)
 
         self.set("logic_sequence_fsm_reg_wen", 0)
         stride = 8
