@@ -21,7 +21,7 @@ import subprocess
 from pathlib import Path
 from random import random
 from threading import Event, Thread
-from time import sleep
+from time import monotonic, sleep
 from typing import Any, Optional
 
 import numpy as np
@@ -50,6 +50,14 @@ class AcquisitionService(Service):
         self._sequence_was_active = False
         self.csr_queue: list[tuple[str, int]] = []
         self.csr_iir_queue: list[tuple[str, list[float], list[float]]] = []
+
+        # sequences waiting for the running one to finish: {index: (words, last_block)}
+        self.sequence_queue: dict[int, tuple] = {}
+        self.sequences_to_disarm: list[int] = []
+        self.sequence_armed = 0
+        # what is already in the FPGA's sequence memory, so only changes are written
+        self.sequence_memory: dict[int, int] = {}
+        self.sequence_last_block: dict[int, int] = {}
 
         self.data: bytes | None = pickle.dumps(None)
         self.data_was_raw = False
@@ -90,9 +98,16 @@ class AcquisitionService(Service):
         self, stop_event: Event, pause_event: Event, skip_next_data_event: Event
     ) -> None:
         while not stop_event.is_set():
-            while self.csr_queue:
-                key, value = self.csr_queue.pop(0)
-                self.csr.set(key, value)
+            self._write_csr_queue()
+
+            if self.sequence_queue or self.sequences_to_disarm:
+                try:
+                    self._update_sequences()
+                except Exception:
+                    # never let a bad sequence kill the acquisition thread
+                    logger.exception("Writing the sequence failed")
+                    self.sequence_memory.clear()
+                    self.sequence_last_block.clear()
 
             while self.csr_iir_queue:
                 name, b, a = self.csr_iir_queue.pop(0)
@@ -167,6 +182,130 @@ class AcquisitionService(Service):
                 self.data_hash = random()
 
             self.program_acquisition_and_rearm()
+
+    def _write_csr_queue(self) -> None:
+        while self.csr_queue:
+            key, value = self.csr_queue.pop(0)
+            self.csr.set(key, value)
+
+    def _wait_for_sequence(self, active: bool, timeout: float) -> bool:
+        """Poll until a sequence is running (or not). Returns False on timeout."""
+        deadline = monotonic() + timeout
+        while self.sequence_relock.is_sequence_active() != active:
+            if monotonic() > deadline or self.stop_event.is_set():
+                return False
+            # keep serving other writes, e.g. a lock request
+            self._write_csr_queue()
+            sleep(0.0001)
+        return True
+
+    def _update_sequences(self) -> None:
+        """
+        Write waiting sequences without disturbing the shots.
+
+        The FSM reads each block only when it reaches it. A block that has already
+        been read in the current shot can therefore be overwritten safely: the change
+        only takes effect in the next shot. The trigger stays armed throughout,
+        because disarming it, even briefly, can make the FPGA miss a shot.
+        """
+        while self.sequences_to_disarm:
+            self._set_armed(self.sequences_to_disarm.pop(0), False)
+
+        for index in sorted(self.sequence_queue):
+            submitted = self.sequence_queue.pop(index, None)
+            if submitted is None:
+                continue
+            words, last_block = submitted
+            changed = [w for w in words if self.sequence_memory.get(w[0]) != w[1]]
+            same_length = self.sequence_last_block.get(index) == last_block
+            armed = bool(self.sequence_armed & (1 << (index - 1)))
+
+            if armed and same_length and not changed:
+                logger.info(f"Sequence {index} unchanged: nothing written to the FPGA")
+                continue
+
+            read_times = self._block_read_times(index, last_block) if armed else None
+            if read_times is None or not same_length:
+                self._replace_sequence(index, changed, last_block)
+                continue
+
+            # Find the start of a shot. Noticing it late is harmless, it only makes
+            # us wait longer than necessary.
+            self._wait_for_sequence(active=False, timeout=2)
+            triggered = self._wait_for_sequence(active=True, timeout=0.3)
+            shot_start = monotonic()
+
+            # Overwrite each block just after it was read. That leaves almost a full
+            # shot cycle until it is read again, so delays here don't matter.
+            for block, read_time in enumerate(read_times):
+                first_addr = ((index - 1) << 7) + 8 * block
+                block_words = [w for w in changed if 0 <= w[0] - first_addr < 8]
+                if not block_words:
+                    continue
+                while (
+                    triggered
+                    and monotonic() < shot_start + read_time + 1e-3
+                    and not self.stop_event.is_set()
+                ):
+                    self._write_csr_queue()
+                    sleep(0.0005)
+                self._write_words(block_words)
+
+            logger.info(
+                f"Sequence {index} updated for the next shot: {len(changed)} values, "
+                f"done {(monotonic() - shot_start) * 1e3:.1f} ms into this shot"
+                + ("" if triggered else " (no triggers seen)")
+            )
+
+    def _block_read_times(self, index: int, last_block: int) -> list[float] | None:
+        """
+        When the FSM reads each block, in seconds from the start of a shot. None if
+        this can't be determined.
+        """
+        base_addr = (index - 1) << 7
+        cycles, times = 0, []
+        for block in range(last_block + 1):
+            times.append(cycles / 125e6)
+            block_type = self.sequence_memory.get(base_addr + 8 * block + 1)
+            # position of the duration for delay, linear ramp and direct jump
+            offset = {0: 3, 1: 5, 2: 3}.get(block_type)
+            if offset is None:
+                return None
+            cycles += self.sequence_memory[base_addr + 8 * block + offset]
+        return times
+
+    def _replace_sequence(self, index: int, words, last_block: int) -> None:
+        """Write a sequence that is new or has a different structure."""
+        self._set_armed(index, False)
+        if not self._wait_for_sequence(active=False, timeout=10):
+            logger.warning(f"Sequence {index} is still running, replacing it anyway")
+        self._write_words(words)
+        self.csr.set(f"logic_sequence_num_blocks_{index}", last_block)
+        self.sequence_last_block[index] = last_block
+        self._set_armed(index, True)
+        logger.info(f"Sequence {index} replaced: {len(words)} values")
+
+    def _write_words(self, words) -> None:
+        for addr, value in words:
+            self.csr.set("logic_sequence_fsm_reg_addr", addr)
+            self.csr.set("logic_sequence_fsm_reg_data", value)
+            self.csr.set("logic_sequence_fsm_reg_wen", 1)
+            self.csr.set("logic_sequence_fsm_reg_wen", 0)
+            self.sequence_memory[addr] = value
+
+    def _set_armed(self, index: int, armed: bool) -> None:
+        bit = 1 << (index - 1)
+        self.sequence_armed = (
+            self.sequence_armed | bit if armed else self.sequence_armed & ~bit
+        )
+        self.csr.set("logic_sequence_arm", self.sequence_armed)
+
+    def exposed_submit_sequence(self, index: int, words, last_block: int) -> None:
+        self.sequence_queue[index] = (tuple(words), last_block)
+
+    def exposed_disarm_sequence(self, index: int) -> None:
+        self.sequence_queue.pop(index, None)
+        self.sequences_to_disarm.append(index)
 
     def read_data(self) -> dict[str, np.ndarray]:
         signals = []

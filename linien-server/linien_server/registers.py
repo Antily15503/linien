@@ -43,7 +43,6 @@ class Registers:
     ) -> None:
         self.control = control
         self.parameters = parameters
-        self._armed_sequence = 0
         # on upload, reset all armed signals
         # TODO:
         # list that maintains the most recently written sequence to each index.
@@ -116,10 +115,9 @@ class Registers:
     def disarm_sequence(self, index):
         if index not in range(1, 5):
             raise ValueError(f"sequence index must be 1-4, got {index}")
-        # step 1: disarm the sequence.
-        one_hot = ~(1 << (index - 1)) & 0b1111
-        self._armed_sequence = self._armed_sequence & one_hot
-        self.set("logic_sequence_arm", self._armed_sequence)
+        # step 1: disarm the sequence and drop any copy that is still waiting.
+        self._pending_sequences.pop(index, None)
+        self.acquisition.exposed_disarm_sequence(index)
 
         # step 2: wipe the series of instructions(?)
 
@@ -150,59 +148,32 @@ class Registers:
         # written directly now, so drop any older queued copy of this index
         self._pending_sequences.pop(index, None)
 
-        self.set("logic_sequence_fsm_reg_wen", 0)
-        stride = 8
-        # set the arm to 0
-        # CHANGES:
-        # recall arm was changed to be a 4 bit wide signal.
-        # one hot encoded. Initially set to 0000
-        # WAIT, note that this means *each time* a seqeunce is writte,
-        # it "dearms" all the others!
-        # instead, disarm only the signal being written to right now.
-
-
-        # de-arm the signal being written to
-        self._armed_sequence = self._armed_sequence & (~(1 << (index - 1)))
-        self.set("logic_sequence_arm", self._armed_sequence)
-        # first vlaue in sequence_blocks will be the index/offset being used.
-        # rest of the values will be the actual instructions.
+        # Don't touch the FPGA from here: a sequence may be running, and the FSM
+        # reads each block only when it reaches it, so a write now would change
+        # the shot halfway through. The acquisition thread writes it as soon as
+        # the running sequence has finished.
         instructions = sequence_blocks[1:]
+        if not instructions:
+            self.disarm_sequence(index)
+            return
+        if len(instructions) > 16:
+            raise ValueError(f"at most 16 blocks per sequence, got {len(instructions)}")
 
-        # recall that the base_addr is the 2 MSB of the reg addr.
-        # dicatates where the intructions are being read from.
-        # ASSUMES THAT THE PROVIDED INDEX IS 1-4, INDEX 1
-        base_addr = (index - 1) << 7
-        # iterate over the instructions in sequence_blocks.start (list)
-        # base address should be determined by the index selected
-        # index can be 1,2,3,4
-        # this sets the
-        for inst in instructions:
-            # first, write the sin_en to the base address
-            self.set("logic_sequence_fsm_reg_addr", base_addr)
-            self.set("logic_sequence_fsm_reg_data", inst["en_sin"])
-            self.set("logic_sequence_fsm_reg_wen", 1)
-            self.set("logic_sequence_fsm_reg_wen", 0)
-            # second, write the type of instruction to the base address offset by 1
-            self.set("logic_sequence_fsm_reg_addr", base_addr + 1)
-            self.set("logic_sequence_fsm_reg_data", inst["type"])
-            # pulse the w_en to load it into the BRAM
-            self.set("logic_sequence_fsm_reg_wen", 1)
-            self.set("logic_sequence_fsm_reg_wen", 0)
+        words = []
+        for block, inst in enumerate(instructions):
+            # 128 addresses per sequence, 8 per block: en_sin, type, params...
+            base_addr = ((index - 1) << 7) + 8 * block
+            values = [inst["en_sin"], inst["type"], *inst["params"]]
+            if len(values) > 8:
+                raise ValueError(f"too many parameters in block {block}")
+            for offset, value in enumerate(values):
+                if int(value) != value or not -(2**31) <= value < 2**32:
+                    raise ValueError(f"block {block}: invalid value {value}")
+                words.append((base_addr + offset, int(value)))
 
-            # iterate equal to the number of parameters
-            for i, params in enumerate(inst["params"]):
-                self.set("logic_sequence_fsm_reg_addr", base_addr + 2 + i)
-                self.set("logic_sequence_fsm_reg_data", params)
-                self.set("logic_sequence_fsm_reg_wen", 1)
-                self.set("logic_sequence_fsm_reg_wen", 0)
-
-            # increment the base_addr by the stride
-            base_addr += stride
-        # re-arm the sequence
-        self._armed_sequence = self._armed_sequence | (1 << (index - 1))
-        self.set("logic_sequence_arm", self._armed_sequence)
-        # CHANGES: now num_blocks has to be specified for each sequence.
-        self.set(f"logic_sequence_num_blocks_{index}", len(instructions) - 1)
+        self.acquisition.exposed_submit_sequence(
+            index, tuple(words), len(instructions) - 1
+        )
 
     def _flush_pending_sequences(self, locked):
         if not locked or not self._pending_sequences:
@@ -210,7 +181,7 @@ class Registers:
         pending, self._pending_sequences = self._pending_sequences, {}
         for index in sorted(pending):
             self.write_sequence_config(pending[index])
-            print(f"FSM regfile: queued sequence {index} written")
+            print(f"FSM regfile: queued sequence {index} released")
 
     def write_sinusoid_config(self):
         self.set("logic_sequence_sinusoid_reg_addr", 0000)

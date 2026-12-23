@@ -11,7 +11,7 @@ if [ gateware/linien_module.py -nt linien-server/linien_server/gateware.bin ]; t
   exit 1
 fi
 
-PITAYA="root@rp-f0ff96.local"
+PITAYA="root@rp-f0f7e4.local"
 REMOTE="/usr/local/lib/python3.10/dist-packages/linien_server/"
 REMOTE_COMMON="/usr/local/lib/python3.10/dist-packages/linien_common/"
 DEPLOY_MARKER="$(dirname "$0")/.last_deploy"
